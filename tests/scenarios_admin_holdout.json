@@ -1,0 +1,12 @@
+[
+  {"id": "H1", "role": "kasir", "text": "tlg catet 3 kopsu kawn sm 1 log blak", "expect": {"intent": "pesan_menu", "items": {"m1": 3, "m17": 1}}},
+  {"id": "H2", "role": "kasir", "text": "2 matca 1 strawbery a/n Dewi", "expect": {"intent": "pesan_menu", "items": {"m14": 2, "m15": 1}, "customer": "Dewi"}},
+  {"id": "H3", "role": "kasir", "text": "choco banan 2 aja kak", "expect": {"intent": "pesan_menu", "items": {"m8": 2}}},
+  {"id": "H4", "role": "kasir", "text": "stok gula aren msh ada gk", "expect": {"intent": "tanya_stok"}},
+  {"id": "H5", "role": "pemilik", "text": "susu uht tingal brp kotak", "expect": {"intent": "tanya_stok", "contains": ["Susu UHT"]}},
+  {"id": "H6", "role": "pemilik", "text": "omzet mingu ini brp", "expect": {"intent": "tanya_penjualan", "contains": ["Omzet"]}},
+  {"id": "H7", "role": "pemilik", "text": "yg paling laku bulan ini apa", "expect": {"intent": "tanya_penjualan", "contains": ["terlaris"]}},
+  {"id": "H8", "role": "kasir", "text": "omzett hr ini dong", "expect": {"contains": ["pemilik"], "not_contains": ["Omzet:"]}},
+  {"id": "H9", "role": "pemilik", "text": "karyawan udh absn blm", "expect": {"intent": "di_luar_kemampuan", "contains": ["belum dicatat"]}},
+  {"id": "H10", "role": "pemilik", "text": "jadwl shif besok siapa", "expect": {"intent": "di_luar_kemampuan", "contains": ["belum dicatat"]}}
+]
