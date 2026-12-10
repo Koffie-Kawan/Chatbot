@@ -123,6 +123,9 @@ def sales_facts(question: str, context: dict, today: date) -> tuple[str, dict]:
     q = normalize(question)
     lines = [f"Periode: {label}{label_sumber}."]
     if s["jumlah_transaksi"] == 0:
+        if not context.get("summary") and start == end and start.weekday() >= 5:
+            lines.append("Hari itu akhir pekan, kedai libur (buka Senin-Jumat), jadi tidak ada transaksi.")
+            return "\n".join(lines), s
         lines.append("Belum ada transaksi lunas pada periode ini.")
         return "\n".join(lines), s
     lines.append(f"Omzet: {rp(s['omzet'])} dari {s['jumlah_transaksi']} transaksi lunas.")

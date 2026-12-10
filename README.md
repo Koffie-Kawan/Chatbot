@@ -12,7 +12,7 @@ pinned: false
 
 Layanan AI internal (Python + FastAPI) untuk aplikasi kasir **Koffie Kawan**. Fungsinya: memahami pesan bahasa sehari-hari dari **Kasir dan Pemilik**, mengubah pesanan menjadi draft terstruktur, serta menjawab pertanyaan menu, resep/HPP, penjualan, dan stok. Layanan ini dipanggil oleh backend Go; frontend tidak pernah memanggilnya langsung.
 
-Bagian dari capstone Asah 2026: [Front-end](https://github.com/Koffie-Kawan/Front-end) · [Back-end](https://github.com/Koffie-Kawan/Back-end) · **AI-service**
+Bagian dari capstone Asah 2026: [Front-end](https://github.com/Koffie-Kawan/Front-end) · [Back-end](https://github.com/Koffie-Kawan/Back-end) · **Chatbot / AI-service** (repo ini). Kebutuhan produk lengkap: [docs/PRD-Koffie-Kawan.md](docs/PRD-Koffie-Kawan.md).
 
 Penanggung jawab: Dwiki Iqbal Khadafi & Tahta Mahesa Pathi (Next-Gen AI Engineer).
 
@@ -96,7 +96,7 @@ Keterbatasan: data sintetis tidak mewakili seluruh gaya bahasa nyata, dan percak
 
 ## 5. Model klasifikasi intent (Main Quest)
 
-**Intent:** `pesan_menu`, `tanya_menu_resep`, `tanya_penjualan`, `tanya_stok`, `sapaan`, `di_luar_konteks`.
+**Intent (6 dari model):** `pesan_menu`, `tanya_menu_resep`, `tanya_penjualan`, `tanya_stok`, `sapaan`, `di_luar_konteks`. Ditambah `di_luar_kemampuan` dari aturan guardrail (bukan dari model), untuk urusan usaha yang datanya tidak ada di sistem.
 
 ### 5.1 Preprocessing
 Dilakukan oleh `app/preprocess.py`, **sama persis** saat training dan inference:
@@ -212,7 +212,17 @@ Pertanyaan yang masih terkait usaha tetapi datanya tidak ada di sistem dijawab o
 Catatan mode tanpa Gemini: jawaban penjualan berupa blok fakta lengkap (omzet, rata-rata, terlaris) untuk semua pertanyaan penjualan. Dengan Gemini, fakta yang sama dirangkai sesuai pertanyaannya.
 
 ### 7.4 Unit/API test
-`pytest`: **16 test lulus**. Cakupan: autentikasi service key, validasi input, bentuk `order_draft`, harga dari DB, menu nonaktif, akses role, stok menipis, penolakan alkohol, fallback saat kuota habis, validasi output LLM, nama menu persis tidak dianggap ambigu, peringkat margin dari data, serta penolakan permintaan kunci API.
+`pytest`: **89 test lulus** (21 API/unit + 4 koreksi typo + 30 skenario admin/kasir + 5 regresi review + 29 pertanyaan Pemilik sehari-hari). Cakupan: autentikasi service key, validasi input (batas 1000 karakter, role tidak valid), bentuk `order_draft`, harga dari DB, menu nonaktif, akses role, stok menipis, penolakan alkohol, fallback saat kuota habis, validasi output LLM, nama menu persis tidak dianggap ambigu, peringkat margin dari data, penolakan permintaan kunci API, qty ekstrem, injeksi lewat nama pelanggan, serta omzet di akhir pekan (kedai libur).
+
+### 7.4b Skenario Kasir/Pemilik dengan salah ketik
+Kasir dan Pemilik sering mengetik cepat. Lapisan `app/fuzzy.py` mengoreksi typo **hanya pada kosakata domain** (omzet, terlaris, stok, menipis, hadir, kehadiran, jadwal, qris, ...), bukan ejaan umum, supaya nama menu dan nama pelanggan tidak berubah. Ekstraksi pesanan tetap memakai pencocokan fuzzy milik rule parser.
+
+| Set | Sebelum | Sesudah |
+|---|---|---|
+| 30 skenario pengembangan (`tests/scenarios_admin.json`) | 23/30 | **30/30** |
+| 10 skenario hold-out, dikunci sebelum dijalankan (`tests/scenarios_admin_holdout.json`) | - | **9/10** |
+
+Temuan terpenting: sebelum perbaikan, `kehadran karyawan minggu ini` dijawab dengan angka omzet. Kehadiran karyawan sengaja tidak dibuat (tidak ada datanya, AI read-only), jadi asisten menolak jujur. Keterbatasan: typo pada kata di luar kosakata (mis. `tingal` untuk "tinggal") belum dikenali dan dialihkan ke "kurang paham". Detail: [reports/scenarios_admin_final.md](reports/scenarios_admin_final.md).
 
 ### 7.5 Gemini vs rule parser pada data hold-out baru (QC)
 Catatan jujur: rule parser mendapat 30/30 pada `scenarios_30.json` karena skenario itu ditulis **bersamaan** dengan pengembangan rule parser, sehingga terlalu optimistis dan tidak bisa membedakan kedua metode. Karena itu dibuat **20 skenario hold-out baru** (`tests/orders_holdout.json`) yang ditulis dan dikunci jawabannya **sebelum** dijalankan, lalu dijalankan sekali tanpa mengubah prompt maupun parser (`scripts/compare_extraction.py`).
@@ -267,6 +277,7 @@ uvicorn app.main:app --reload --port 8000           # Swagger: http://localhost:
 
 pytest                               # unit/API test
 python tests/run_evaluation.py       # 30 skenario + 10 out-of-scope
+python scripts/smoke_test.py http://localhost:8000 <INTERNAL_SERVICE_KEY>   # uji asap server yang jalan
 python scripts/compare_extraction.py --file tests/orders_holdout.json --name extraction_holdout  # Gemini vs rule (hold-out)
 python scripts/eval_retrieval.py     # hit@k & MRR retrieval RAG
 ```
@@ -318,7 +329,8 @@ Integrasi lokal dengan backend: set `AI_SERVICE_URL=http://localhost:8000` dan `
 | *Side:* RAG (generation + embedding + vector DB) | ✅ | §6, `app/rag/` |
 | *Side:* intent ≥ 4 untuk routing | ✅ | 6 intent, `app/chat.py` |
 | *Side:* prompt terstruktur (template, few-shot) | ✅ | `app/llm/prompts.py` |
-| *Side:* riwayat Gen AI di DB | 🔄 | Tabel `ai_chat_logs` diusulkan ke backend ([kontrak §4](docs/API_CONTRACT.md)) |
+| *Side:* riwayat Gen AI di DB | 🔄 | Diserahkan ke tim Full-stack: SQL tabel `ai_chat_logs` ada di [kontrak §4](docs/API_CONTRACT.md) |
+| Panduan penggunaan untuk UMKM | ✅ | [docs/PANDUAN_PENGGUNA_ASISTEN.md](docs/PANDUAN_PENGGUNA_ASISTEN.md) |
 | *Side:* tolak pertanyaan di luar konteks + uji 10 | ✅ | §7.2 |
 | *Side:* tangani input invalid & kuota/timeout | ✅ | §6 Penanganan kegagalan |
 | *Side:* dokumentasi API yang bisa dicoba | ✅ | `/docs` (Swagger), `docs/openapi.json` |

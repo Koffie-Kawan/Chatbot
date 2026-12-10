@@ -36,7 +36,7 @@ SLANG = {
     "yg": "yang", "sm": "sama", "dgn": "dengan", "utk": "untuk", "tlg": "tolong", "bln": "bulan",
     "hr": "hari", "hri": "hari", "mgg": "minggu", "omset": "omzet", "stock": "stok", "stoknya": "stok",
     "pesen": "pesan", "psn": "pesan", "mo": "mau", "pengen": "mau", "gk": "gak", "ga": "gak", "nggak": "gak",
-    "tdk": "tidak", "gelas2": "gelas", "cupnya": "cup", "an": "atas nama", "a/n": "atas nama",
+    "tdk": "tidak", "aj": "aja", "gelas2": "gelas", "cupnya": "cup", "an": "atas nama", "a/n": "atas nama",
 }
 
 NUM_WORDS = {
