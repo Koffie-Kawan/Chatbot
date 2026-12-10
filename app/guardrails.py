@@ -29,7 +29,7 @@ ALCOHOL_REFUSAL = ("Maaf, Koffie Kawan hanya menjual kopi dan minuman non-alkoho
 # (AI read-only). Dijawab dengan alasan spesifik + arahan, bukan penolakan umum, dan TANPA mengarang angka.
 _W = r"(tambah|tambahin|ubah|ganti|edit|hapus|nonaktifkan|aktifkan|naikin|turunin|naikkan|turunkan|set)"
 SCOPE_RULES: list[tuple[re.Pattern, str]] = [
-    (re.compile(r"\b(hadir|kehadiran|absen|absensi|presensi|yang jaga|siapa (yang )?jaga|masuk kerja|izin sakit|cuti)\b"),
+    (re.compile(r"\b(hadir|kehadiran|absen|absensi|presensi|yang jaga|siapa (yang )?jaga|siapa (yang )?masuk|masuk kerja|izin sakit|cuti)\b"),
      "Data kehadiran dan jadwal karyawan belum dicatat di sistem Koffie Kawan, jadi saya belum bisa menjawabnya. "
      "Yang bisa saya bantu: data transaksi, misalnya \"berapa transaksi hari ini?\" (khusus Pemilik)."),
     (re.compile(r"\b(shift|jadwal (karyawan|kerja|jaga)|roster)\b"),

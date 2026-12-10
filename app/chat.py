@@ -38,6 +38,15 @@ def _today(ctx) -> date:
     return date.today()
 
 
+# Kata kunci yang mengonfirmasi tebakan classifier yang kurang yakin (data latih kecil belum kenal
+# "pemasukan", "cuan", "laku", ...). Hanya menguatkan intent yang SAMA dengan tebakan, tidak mengganti.
+_INTENT_WORDS = {
+    "tanya_penjualan": re.compile(r"\b(omzet|penjualan|pemasuk\w*|pendapatan|penghasilan|cuan|uang masuk|dapet|dapat|"
+                                  r"laku|laris|terlaris|terjual|dibeli|transaksi|qris|tunai|transfer|rata rata)\b"),
+    "tanya_menu_resep": re.compile(r"\b(hpp|modal|margin|resep|harga)\b"),
+    "tanya_stok": re.compile(r"\b(stok|belanja|habis|menipis|restock)\b"),
+}
+
 _STOCK_WORDS = re.compile(r"\b(stok|tinggal|sisa|masih|habis|abis|cukup|menipis|kosong|ada gak|ada)\b")
 
 
@@ -135,6 +144,8 @@ def handle_chat(p: ChatPayload) -> dict:
             and re.search(r"\b(pesan|pesanan|order|catat|beli)\b", normalize(msg))):
         intent = "pesan_menu"
 
+    if conf < s.intent_min_confidence and intent in _INTENT_WORDS and _INTENT_WORDS[intent].search(normalize(msg)):
+        conf = s.intent_min_confidence
     if conf < s.intent_min_confidence and intent not in ("sapaan", "pesan_menu", "di_luar_konteks"):
         # Classifier ragu: kalau teksnya memuat nama menu + angka, anggap pesanan (paling sering terjadi
         # di kasir); kalau tidak, minta pengguna memperjelas / pakai input manual.
