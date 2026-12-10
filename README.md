@@ -212,7 +212,7 @@ Pertanyaan yang masih terkait usaha tetapi datanya tidak ada di sistem dijawab o
 Catatan mode tanpa Gemini: jawaban penjualan berupa blok fakta lengkap (omzet, rata-rata, terlaris) untuk semua pertanyaan penjualan. Dengan Gemini, fakta yang sama dirangkai sesuai pertanyaannya.
 
 ### 7.4 Unit/API test
-`pytest`: **55 test lulus** (21 API/unit + 4 koreksi typo + 30 skenario admin/kasir). Cakupan: autentikasi service key, validasi input (batas 1000 karakter, role tidak valid), bentuk `order_draft`, harga dari DB, menu nonaktif, akses role, stok menipis, penolakan alkohol, fallback saat kuota habis, validasi output LLM, nama menu persis tidak dianggap ambigu, peringkat margin dari data, penolakan permintaan kunci API, qty ekstrem, injeksi lewat nama pelanggan, serta omzet di akhir pekan (kedai libur).
+`pytest`: **60 test lulus** (21 API/unit + 4 koreksi typo + 30 skenario admin/kasir + 5 regresi review). Cakupan: autentikasi service key, validasi input (batas 1000 karakter, role tidak valid), bentuk `order_draft`, harga dari DB, menu nonaktif, akses role, stok menipis, penolakan alkohol, fallback saat kuota habis, validasi output LLM, nama menu persis tidak dianggap ambigu, peringkat margin dari data, penolakan permintaan kunci API, qty ekstrem, injeksi lewat nama pelanggan, serta omzet di akhir pekan (kedai libur).
 
 ### 7.4b Skenario Kasir/Pemilik dengan salah ketik
 Kasir dan Pemilik sering mengetik cepat. Lapisan `app/fuzzy.py` mengoreksi typo **hanya pada kosakata domain** (omzet, terlaris, stok, menipis, hadir, kehadiran, jadwal, qris, ...), bukan ejaan umum, supaya nama menu dan nama pelanggan tidak berubah. Ekstraksi pesanan tetap memakai pencocokan fuzzy milik rule parser.

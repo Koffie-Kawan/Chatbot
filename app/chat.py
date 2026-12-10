@@ -90,7 +90,8 @@ def handle_chat(p: ChatPayload) -> dict:
         return {**base, "intent": "di_luar_konteks", "reply": blocked}
 
     # Masih terkait usaha tapi data/fiturnya tidak ada di sistem, atau aksi tulis (AI read-only)
-    is_order = intent == "pesan_menu" and bool(parse_order(p.message, menus)["items"])
+    parsed = parse_order(p.message, menus)
+    is_order = intent == "pesan_menu" and bool(parsed["items"] or parsed["ambiguous"])
     out_of_system = guardrails.scope_check(msg, is_order=is_order)
     if out_of_system:
         return {**base, "intent": "di_luar_kemampuan", "reply": out_of_system}

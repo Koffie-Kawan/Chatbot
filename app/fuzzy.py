@@ -14,8 +14,13 @@ DOMAIN_VOCAB = frozenset({
     "absensi", "jadwal", "jaga", "shift", "hpp", "margin", "modal", "qris", "tunai", "transfer", "kemarin",
     "minggu", "bulan", "resep", "harga",
 })
-# kata umum yang dekat dengan kosakata tapi bukan typo-nya ("stop" ~ "stok", "hadiah" ~ "hadir")
-SAFE_WORDS = frozenset({"stop", "hadiah", "stock"})
+# kata umum/nama yang dekat dengan kosakata tapi bukan typo-nya ("stop" ~ "stok", "bukan" ~ "bulan")
+SAFE_WORDS = frozenset({
+    "stop", "hadiah", "stock", "bukan", "hadi", "hadiri", "jaya", "jagat", "model", "moral", "garis", "baris",
+    "lari", "laras", "kemari", "warga", "marga", "harta", "reset", "stik", "mingguan", "kris",
+})
+# kata sesudah penanda ini adalah nama orang, tidak dikoreksi ("an hadi" bukan "an hadir")
+NAME_MARKERS = frozenset({"an", "nama", "pak", "bu", "mas", "mbak", "kak", "bapak", "ibu"})
 
 _WORD = re.compile(r"[a-z]+")
 _TRIPLE = re.compile(r"([a-z])\1{2,}")
@@ -46,17 +51,20 @@ def _best(token: str) -> str | None:
     return w
 
 
+def collapse_repeats(text: str) -> str:
+    """Huruf berulang >= 3 jadi satu ("jawaaa" -> "jawa"); tidak ada kata Indonesia dengan 3 huruf sama berurutan."""
+    return _TRIPLE.sub(r"\1", str(text or "").lower())
+
+
 def correct_keywords(text: str, protect: Iterable[str] = ()) -> str:
     keep = DOMAIN_VOCAB | SAFE_WORDS | {p.lower() for p in protect}
-    s = _TRIPLE.sub(r"\1", re.sub(r"\s+", " ", str(text or "").lower()).strip())
-
-    def fix(m: re.Match) -> str:
-        t = m.group(0)
-        if t in keep or len(t) < 4:
-            return t
-        single = _DOUBLE.sub(r"\1", t)
-        if single in DOMAIN_VOCAB:
-            return single
-        return _best(t) or t
-
-    return _WORD.sub(fix, s)
+    s = collapse_repeats(re.sub(r"\s+", " ", str(text or "")).strip())
+    out, last, prev = [], 0, ""
+    for m in _WORD.finditer(s):
+        t = new = m.group(0)
+        if t not in keep and len(t) >= 4 and prev not in NAME_MARKERS:
+            single = _DOUBLE.sub(r"\1", t)
+            new = single if single in DOMAIN_VOCAB else (_best(t) or t)
+        out += [s[last:m.start()], new]
+        last, prev = m.end(), t
+    return "".join(out) + s[last:]

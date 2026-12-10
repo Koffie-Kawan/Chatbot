@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from app.fuzzy import _lev
+from app.fuzzy import _lev, collapse_repeats
 from app.preprocess import NUM_WORDS, normalize
 
 STOP = {
@@ -47,7 +47,7 @@ def extract_customer(norm_text: str) -> tuple[str, str]:
 
 def parse_order(text: str, menus: list[dict]) -> dict:
     active = [m for m in menus if m.get("aktif", True)]
-    customer, body = extract_customer(normalize(text))
+    customer, body = extract_customer(normalize(collapse_repeats(text)))
     tokens = [t for t in body.split(" ") if t]
     defs = sorted(({"m": m, "toks": normalize(m["nama"]).split(" ")} for m in active),
                   key=lambda d: len(d["toks"]), reverse=True)
