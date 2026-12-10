@@ -1,0 +1,1632 @@
+{
+  "source": "DATA_DUMMY_CAPSTONE_dengan resep.xlsx",
+  "menus": [
+    {
+      "id": "m1",
+      "kode": "MNU-001",
+      "nama": "Kopi Susu Kawan",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Susu Kental Manis (SKM)",
+          "takaran": 20.0,
+          "satuan": "gr",
+          "biaya": 702.7
+        },
+        {
+          "bahan": "Gula Aren",
+          "takaran": 15.0,
+          "satuan": "gr",
+          "biaya": 525.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6588,
+      "margin": 14412
+    },
+    {
+      "id": "m2",
+      "kode": "MNU-002",
+      "nama": "Kopi Susu Jawa",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Gula Aren",
+          "takaran": 25.0,
+          "satuan": "gr",
+          "biaya": 875.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6235,
+      "margin": 14765
+    },
+    {
+      "id": "m3",
+      "kode": "MNU-003",
+      "nama": "Kopi Susu Pisang",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Sirup Pisang",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 1733.3
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7093,
+      "margin": 13907
+    },
+    {
+      "id": "m4",
+      "kode": "MNU-004",
+      "nama": "Yakult",
+      "kategori": "Non-Kopi",
+      "harga": 23000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Yakult",
+          "takaran": 2.0,
+          "satuan": "botol",
+          "biaya": 4400.0
+        },
+        {
+          "bahan": "Gula Pasir",
+          "takaran": 10.0,
+          "satuan": "gr",
+          "biaya": 170.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 5430,
+      "margin": 17570
+    },
+    {
+      "id": "m5",
+      "kode": "MNU-005",
+      "nama": "Mango Yakult",
+      "kategori": "Non-Kopi",
+      "harga": 23000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Yakult",
+          "takaran": 2.0,
+          "satuan": "botol",
+          "biaya": 4400.0
+        },
+        {
+          "bahan": "Sirup Mangga",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 1733.3
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6993,
+      "margin": 16007
+    },
+    {
+      "id": "m6",
+      "kode": "MNU-006",
+      "nama": "Lychee Yakult",
+      "kategori": "Non-Kopi",
+      "harga": 23000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Yakult",
+          "takaran": 2.0,
+          "satuan": "botol",
+          "biaya": 4400.0
+        },
+        {
+          "bahan": "Sirup Lychee",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 1733.3
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6993,
+      "margin": 16007
+    },
+    {
+      "id": "m7",
+      "kode": "MNU-007",
+      "nama": "Kiwi Yakult",
+      "kategori": "Non-Kopi",
+      "harga": 23000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Yakult",
+          "takaran": 2.0,
+          "satuan": "botol",
+          "biaya": 4400.0
+        },
+        {
+          "bahan": "Sirup Kiwi",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 1733.3
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6993,
+      "margin": 16007
+    },
+    {
+      "id": "m8",
+      "kode": "MNU-008",
+      "nama": "Choco Banana",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Cokelat",
+          "takaran": 30.0,
+          "satuan": "gr",
+          "biaya": 2550.0
+        },
+        {
+          "bahan": "Sirup Pisang",
+          "takaran": 15.0,
+          "satuan": "ml",
+          "biaya": 1300.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6870,
+      "margin": 17130
+    },
+    {
+      "id": "m9",
+      "kode": "MNU-009",
+      "nama": "Choco Hazelnut",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Cokelat",
+          "takaran": 30.0,
+          "satuan": "gr",
+          "biaya": 2550.0
+        },
+        {
+          "bahan": "Sirup Hazelnut",
+          "takaran": 15.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7370,
+      "margin": 16630
+    },
+    {
+      "id": "m10",
+      "kode": "MNU-010",
+      "nama": "Choco Origin",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Cokelat",
+          "takaran": 40.0,
+          "satuan": "gr",
+          "biaya": 3400.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6420,
+      "margin": 17580
+    },
+    {
+      "id": "m11",
+      "kode": "MNU-011",
+      "nama": "Chococinno",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Cokelat",
+          "takaran": 30.0,
+          "satuan": "gr",
+          "biaya": 2550.0
+        },
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7910,
+      "margin": 16090
+    },
+    {
+      "id": "m12",
+      "kode": "MNU-012",
+      "nama": "Choco Pandan",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Cokelat",
+          "takaran": 30.0,
+          "satuan": "gr",
+          "biaya": 2550.0
+        },
+        {
+          "bahan": "Sirup Pandan",
+          "takaran": 15.0,
+          "satuan": "ml",
+          "biaya": 1300.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6870,
+      "margin": 17130
+    },
+    {
+      "id": "m13",
+      "kode": "MNU-013",
+      "nama": "Redvelvet",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Redvelvet",
+          "takaran": 30.0,
+          "satuan": "gr",
+          "biaya": 2850.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Susu Kental Manis (SKM)",
+          "takaran": 15.0,
+          "satuan": "gr",
+          "biaya": 527.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6397,
+      "margin": 17603
+    },
+    {
+      "id": "m14",
+      "kode": "MNU-014",
+      "nama": "Matcha",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Bubuk Matcha",
+          "takaran": 15.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Gula Pasir",
+          "takaran": 15.0,
+          "satuan": "gr",
+          "biaya": 255.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 5975,
+      "margin": 18025
+    },
+    {
+      "id": "m15",
+      "kode": "MNU-015",
+      "nama": "Strawberry",
+      "kategori": "Non-Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Sirup Strawberry",
+          "takaran": 25.0,
+          "satuan": "ml",
+          "biaya": 2166.7
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 5187,
+      "margin": 18813
+    },
+    {
+      "id": "m16",
+      "kode": "MNU-016",
+      "nama": "Americano",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 150.0,
+          "satuan": "gr",
+          "biaya": 450.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 3650,
+      "margin": 17350
+    },
+    {
+      "id": "m17",
+      "kode": "MNU-017",
+      "nama": "Long Black",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 150.0,
+          "satuan": "gr",
+          "biaya": 450.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 3650,
+      "margin": 17350
+    },
+    {
+      "id": "m18",
+      "kode": "MNU-018",
+      "nama": "Cappuccino",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 120.0,
+          "satuan": "ml",
+          "biaya": 2160.0
+        },
+        {
+          "bahan": "Gula Pasir",
+          "takaran": 10.0,
+          "satuan": "gr",
+          "biaya": 170.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 5890,
+      "margin": 15110
+    },
+    {
+      "id": "m19",
+      "kode": "MNU-019",
+      "nama": "Coffee Latte",
+      "kategori": "Kopi",
+      "harga": 21000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 150.0,
+          "satuan": "ml",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 6260,
+      "margin": 14740
+    },
+    {
+      "id": "m20",
+      "kode": "MNU-020",
+      "nama": "Caramel",
+      "kategori": "Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Sirup Caramel",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 2400.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7760,
+      "margin": 16240
+    },
+    {
+      "id": "m21",
+      "kode": "MNU-021",
+      "nama": "Pandan",
+      "kategori": "Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Sirup Pandan",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 1733.3
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7093,
+      "margin": 16907
+    },
+    {
+      "id": "m22",
+      "kode": "MNU-022",
+      "nama": "Hazelnut",
+      "kategori": "Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Sirup Hazelnut",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 2400.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7760,
+      "margin": 16240
+    },
+    {
+      "id": "m23",
+      "kode": "MNU-023",
+      "nama": "Vanilla",
+      "kategori": "Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Sirup Vanilla",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 2400.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7760,
+      "margin": 16240
+    },
+    {
+      "id": "m24",
+      "kode": "MNU-024",
+      "nama": "Butterscotch",
+      "kategori": "Kopi",
+      "harga": 24000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 18.0,
+          "satuan": "gr",
+          "biaya": 2700.0
+        },
+        {
+          "bahan": "Susu UHT",
+          "takaran": 100.0,
+          "satuan": "ml",
+          "biaya": 1800.0
+        },
+        {
+          "bahan": "Sirup Butterscotch",
+          "takaran": 20.0,
+          "satuan": "ml",
+          "biaya": 2400.0
+        },
+        {
+          "bahan": "Es Batu",
+          "takaran": 120.0,
+          "satuan": "gr",
+          "biaya": 360.0
+        },
+        {
+          "bahan": "Gelas Plastik",
+          "takaran": 1.0,
+          "satuan": "pcs",
+          "biaya": 500.0
+        }
+      ],
+      "hpp": 7760,
+      "margin": 16240
+    },
+    {
+      "id": "m25",
+      "kode": "MNU-025",
+      "nama": "Extra Espresso",
+      "kategori": "Add-on",
+      "harga": 4000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Biji Kopi",
+          "takaran": 9.0,
+          "satuan": "gr",
+          "biaya": 1350.0
+        }
+      ],
+      "hpp": 1350,
+      "margin": 2650
+    },
+    {
+      "id": "m26",
+      "kode": "MNU-026",
+      "nama": "Extra Sirup",
+      "kategori": "Add-on",
+      "harga": 6000,
+      "aktif": true,
+      "resep": [
+        {
+          "bahan": "Sirup Vanilla",
+          "takaran": 10.0,
+          "satuan": "ml",
+          "biaya": 1200.0
+        }
+      ],
+      "hpp": 1200,
+      "margin": 4800
+    }
+  ],
+  "bahan": [
+    {
+      "kode": "BHN-001",
+      "nama": "Biji Kopi",
+      "kategori": "Kopi",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 150000.0
+    },
+    {
+      "kode": "BHN-002",
+      "nama": "Susu UHT",
+      "kategori": "Produk Susu",
+      "satuan": "Kotak",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 18000.0
+    },
+    {
+      "kode": "BHN-003",
+      "nama": "Susu Kental Manis (SKM)",
+      "kategori": "Produk Susu",
+      "satuan": "Kaleng",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 370.0,
+      "harga_beli": 13000.0
+    },
+    {
+      "kode": "BHN-004",
+      "nama": "Gula Aren",
+      "kategori": "Pemanis",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 35000.0
+    },
+    {
+      "kode": "BHN-005",
+      "nama": "Gula Pasir",
+      "kategori": "Pemanis",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 17000.0
+    },
+    {
+      "kode": "BHN-006",
+      "nama": "Yakult",
+      "kategori": "Produk Susu",
+      "satuan": "Pak",
+      "satuan_resep": "botol",
+      "isi_per_satuan": 5.0,
+      "harga_beli": 11000.0
+    },
+    {
+      "kode": "BHN-007",
+      "nama": "Sirup Pisang",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 65000.0
+    },
+    {
+      "kode": "BHN-008",
+      "nama": "Sirup Mangga",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 65000.0
+    },
+    {
+      "kode": "BHN-009",
+      "nama": "Sirup Lychee",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 65000.0
+    },
+    {
+      "kode": "BHN-010",
+      "nama": "Sirup Kiwi",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 65000.0
+    },
+    {
+      "kode": "BHN-011",
+      "nama": "Sirup Strawberry",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 65000.0
+    },
+    {
+      "kode": "BHN-012",
+      "nama": "Sirup Pandan",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 65000.0
+    },
+    {
+      "kode": "BHN-013",
+      "nama": "Sirup Hazelnut",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 90000.0
+    },
+    {
+      "kode": "BHN-014",
+      "nama": "Sirup Vanilla",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 90000.0
+    },
+    {
+      "kode": "BHN-015",
+      "nama": "Sirup Caramel",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 90000.0
+    },
+    {
+      "kode": "BHN-016",
+      "nama": "Sirup Butterscotch",
+      "kategori": "Pemanis/Perasa",
+      "satuan": "Botol",
+      "satuan_resep": "ml",
+      "isi_per_satuan": 750.0,
+      "harga_beli": 90000.0
+    },
+    {
+      "kode": "BHN-017",
+      "nama": "Bubuk Cokelat",
+      "kategori": "Bubuk Rasa",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 85000.0
+    },
+    {
+      "kode": "BHN-018",
+      "nama": "Bubuk Matcha",
+      "kategori": "Bubuk Rasa",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 180000.0
+    },
+    {
+      "kode": "BHN-019",
+      "nama": "Bubuk Redvelvet",
+      "kategori": "Bubuk Rasa",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 95000.0
+    },
+    {
+      "kode": "BHN-020",
+      "nama": "Es Batu",
+      "kategori": "Pendukung",
+      "satuan": "Kg",
+      "satuan_resep": "gr",
+      "isi_per_satuan": 1000.0,
+      "harga_beli": 3000.0
+    },
+    {
+      "kode": "BHN-021",
+      "nama": "Gelas Plastik",
+      "kategori": "Kemasan",
+      "satuan": "Pak",
+      "satuan_resep": "pcs",
+      "isi_per_satuan": 50.0,
+      "harga_beli": 25000.0
+    }
+  ],
+  "transaksi_contoh": [
+    {
+      "tanggal": "2026-09-04",
+      "id": "TRX-260904-001",
+      "menu": "Choco Banana",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-05",
+      "id": "TRX-260905-002",
+      "menu": "Vanilla",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-06",
+      "id": "TRX-260906-003",
+      "menu": "Coffee Latte",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-08",
+      "id": "TRX-260908-004",
+      "menu": "Long Black",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-09",
+      "id": "TRX-260909-005",
+      "menu": "Chococinno",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-09",
+      "id": "TRX-260909-006",
+      "menu": "Choco Banana",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-10",
+      "id": "TRX-260910-007",
+      "menu": "Kopi Susu Jawa",
+      "jumlah": 2,
+      "total": 42000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-12",
+      "id": "TRX-260912-008",
+      "menu": "Hazelnut",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-13",
+      "id": "TRX-260913-009",
+      "menu": "Chococinno",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-14",
+      "id": "TRX-260914-010",
+      "menu": "Mango Yakult",
+      "jumlah": 2,
+      "total": 46000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-14",
+      "id": "TRX-260914-011",
+      "menu": "Choco Hazelnut",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-19",
+      "id": "TRX-260919-012",
+      "menu": "Strawberry",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-20",
+      "id": "TRX-260920-013",
+      "menu": "Mango Yakult",
+      "jumlah": 1,
+      "total": 23000,
+      "metode": "Tunai",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-20",
+      "id": "TRX-260920-014",
+      "menu": "Pandan",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-22",
+      "id": "TRX-260922-015",
+      "menu": "Cappuccino",
+      "jumlah": 2,
+      "total": 42000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-23",
+      "id": "TRX-260923-016",
+      "menu": "Long Black",
+      "jumlah": 2,
+      "total": 42000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-23",
+      "id": "TRX-260923-017",
+      "menu": "Chococinno",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Transfer",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-24",
+      "id": "TRX-260924-018",
+      "menu": "Americano",
+      "jumlah": 3,
+      "total": 63000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-27",
+      "id": "TRX-260927-019",
+      "menu": "Strawberry",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-27",
+      "id": "TRX-260927-020",
+      "menu": "Americano",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-27",
+      "id": "TRX-260927-021",
+      "menu": "Kopi Susu Jawa",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-28",
+      "id": "TRX-260928-022",
+      "menu": "Chococinno",
+      "jumlah": 3,
+      "total": 72000,
+      "metode": "Transfer",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-29",
+      "id": "TRX-260929-023",
+      "menu": "Kopi Susu Kawan",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-09-29",
+      "id": "TRX-260929-024",
+      "menu": "Choco Pandan",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Transfer",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-09-30",
+      "id": "TRX-260930-025",
+      "menu": "Choco Hazelnut",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-04",
+      "id": "TRX-261004-026",
+      "menu": "Kopi Susu Pisang",
+      "jumlah": 4,
+      "total": 84000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-09",
+      "id": "TRX-261009-027",
+      "menu": "Kopi Susu Jawa",
+      "jumlah": 2,
+      "total": 42000,
+      "metode": "Tunai",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-10",
+      "id": "TRX-261010-028",
+      "menu": "Strawberry",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-11",
+      "id": "TRX-261011-029",
+      "menu": "Yakult",
+      "jumlah": 2,
+      "total": 46000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-12",
+      "id": "TRX-261012-030",
+      "menu": "Hazelnut",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-12",
+      "id": "TRX-261012-031",
+      "menu": "Strawberry",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Transfer",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-13",
+      "id": "TRX-261013-032",
+      "menu": "Choco Hazelnut",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-13",
+      "id": "TRX-261013-033",
+      "menu": "Strawberry",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "Transfer",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-16",
+      "id": "TRX-261016-034",
+      "menu": "Kopi Susu Kawan",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-17",
+      "id": "TRX-261017-035",
+      "menu": "Vanilla",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-17",
+      "id": "TRX-261017-036",
+      "menu": "Chococinno",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-18",
+      "id": "TRX-261018-037",
+      "menu": "Caramel",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-18",
+      "id": "TRX-261018-038",
+      "menu": "Kopi Susu Jawa",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-18",
+      "id": "TRX-261018-039",
+      "menu": "Chococinno",
+      "jumlah": 3,
+      "total": 72000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-19",
+      "id": "TRX-261019-040",
+      "menu": "Choco Pandan",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-21",
+      "id": "TRX-261021-041",
+      "menu": "Hazelnut",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-21",
+      "id": "TRX-261021-042",
+      "menu": "Strawberry",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-21",
+      "id": "TRX-261021-043",
+      "menu": "Chococinno",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-21",
+      "id": "TRX-261021-044",
+      "menu": "Choco Banana",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-23",
+      "id": "TRX-261023-045",
+      "menu": "Choco Hazelnut",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "Tunai",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-25",
+      "id": "TRX-261025-046",
+      "menu": "Matcha",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-27",
+      "id": "TRX-261027-047",
+      "menu": "Chococinno",
+      "jumlah": 1,
+      "total": 24000,
+      "metode": "QRIS",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-30",
+      "id": "TRX-261030-048",
+      "menu": "Kopi Susu Kawan",
+      "jumlah": 1,
+      "total": 21000,
+      "metode": "QRIS",
+      "melayani": "Kasir"
+    },
+    {
+      "tanggal": "2026-10-30",
+      "id": "TRX-261030-049",
+      "menu": "Pandan",
+      "jumlah": 2,
+      "total": 48000,
+      "metode": "Tunai",
+      "melayani": "Chatbot"
+    },
+    {
+      "tanggal": "2026-10-30",
+      "id": "TRX-261030-050",
+      "menu": "Hazelnut",
+      "jumlah": 3,
+      "total": 72000,
+      "metode": "Tunai",
+      "melayani": "Kasir"
+    }
+  ]
+}

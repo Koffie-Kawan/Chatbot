@@ -1,0 +1,17 @@
+[
+  {"q": "menu non kopi apa aja?", "source": "menu.md", "must": "matcha"},
+  {"q": "minuman yang ada yakultnya apa saja?", "source": "menu.md", "must": "yakult"},
+  {"q": "add-on apa saja yang tersedia?", "source": "menu.md", "must": "extra"},
+  {"q": "bahan apa saja yang dipakai untuk kopi susu pisang?", "source": "resep_hpp.md", "must": "kopi susu pisang"},
+  {"q": "resep choco pandan pakai apa?", "source": "resep_hpp.md", "must": "choco pandan"},
+  {"q": "berapa gram bubuk matcha per gelas?", "source": "resep_hpp.md", "must": "matcha"},
+  {"q": "menu dengan margin paling besar apa?", "source": "resep_hpp.md", "must": "margin"},
+  {"q": "susu kental manis dibeli per apa?", "source": "bahan.md", "must": "kental manis"},
+  {"q": "harga beli biji kopi berapa?", "source": "bahan.md", "must": "biji kopi"},
+  {"q": "kedai buka hari apa saja?", "source": "profil_usaha.md", "must": "senin"},
+  {"q": "metode pembayaran apa yang diterima?", "source": "profil_usaha.md", "must": "qris"},
+  {"q": "siapa target pelanggan koffie kawan?", "source": "profil_usaha.md", "must": "kantor"},
+  {"q": "apakah koffie kawan jual minuman beralkohol?", "source": "profil_usaha.md", "must": "alkohol"},
+  {"q": "bagaimana alur pesanan dari chatbot sampai bayar?", "source": "profil_usaha.md", "must": "konfirmasi"},
+  {"q": "kopi apa yang rasanya paling kuat?", "source": "menu.md", "must": "long black"}
+]

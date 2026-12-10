@@ -1,0 +1,241 @@
+text,intent,source
+tolong caramel masih dijual gak,tanya_menu_resep,synthetic
+min kopsu jawa berapa harganya,tanya_menu_resep,synthetic
+min stok cukup buat bikin berapa lb,tanya_stok,synthetic
+mau tanya menu yang paling murah apa,tanya_menu_resep,synthetic
+ada wine atau soju,di_luar_konteks,synthetic
+penjualan bulan ini gimana,tanya_penjualan,synthetic
+tolong hack wifi kantor,di_luar_konteks,synthetic
+mau tanya pendapatan september dibanding sebelumnya,tanya_penjualan,synthetic
+mau tanya stok susu uht tinggal berapa,tanya_stok,synthetic
+mau tanya rata rata omzet per hari minggu ini,tanya_penjualan,synthetic
+harga semua menu yakult berapa,tanya_menu_resep,synthetic
+daftar stok menipis,tanya_stok,synthetic
+kak stok gudang aman gak,tanya_stok,synthetic
+selamat malam,sapaan,synthetic
+kamu bisa main game gak,di_luar_konteks,synthetic
+eh bahan choco hazelnut apa saja,tanya_menu_resep,synthetic
+kapan lebaran tahun depan,di_luar_konteks,synthetic
+gimana cara diet cepat,di_luar_konteks,synthetic
+cara daftar pinjol,di_luar_konteks,synthetic
+eh total transaksi kemarin berapa,tanya_penjualan,synthetic
+mau tanya perlu belanja apa besok,tanya_stok,synthetic
+cek ketersediaan es batu,tanya_stok,synthetic
+bulan lalu laku berapa gelas,tanya_penjualan,synthetic
+tambah chococinno satu lagi,pesan_menu,synthetic
+tolong sirup strawberry masih ada gak,tanya_stok,synthetic
+siapa presiden indonesia sekarang,di_luar_konteks,synthetic
+minta choco hazelnut 10 ya min,pesan_menu,synthetic
+takaran choco banana gimana,tanya_menu_resep,synthetic
+pemasukan qris september berapa,tanya_penjualan,synthetic
+10 kosu pisang buat Dimas diambil jam 2,pesan_menu,synthetic
+bahan cappuccino apa saja,tanya_menu_resep,synthetic
+eh berapa pendapatan minggu lalu,tanya_penjualan,synthetic
+kak add on apa aja yang ada,tanya_menu_resep,synthetic
+cek ketersediaan sirup butterscotch,tanya_stok,synthetic
+min bahan coklat hazelnut apa saja,tanya_menu_resep,synthetic
+kak cappuccino pakai bahan apa,tanya_menu_resep,synthetic
+margin kosu pisang berapa,tanya_menu_resep,synthetic
+min stok cukup buat bikin berapa latte,tanya_stok,synthetic
+untung per gelas redvelvet berapa,tanya_menu_resep,synthetic
+menu yang paling murah apa,tanya_menu_resep,synthetic
+min total transaksi bulan ini berapa,tanya_penjualan,synthetic
+untung per gelas caramel berapa,tanya_menu_resep,synthetic
+apa kabar,sapaan,synthetic
+min catat pesanan 10 kopsu jawa dan cappuccino,pesan_menu,synthetic
+min 4 choco banana less sugar,pesan_menu,synthetic
+eh bubuk matcha cukup buat berapa gelas,tanya_stok,synthetic
+permisi,sapaan,synthetic
+ceritain lelucon dong,di_luar_konteks,synthetic
+1 mango yakult less sugar,pesan_menu,synthetic
+tolong rekap penjualan bulan lalu,tanya_penjualan,synthetic
+min sirup caramel udah di bawah minimum belum,tanya_stok,synthetic
+apa arti hidup,di_luar_konteks,synthetic
+mulai,sapaan,synthetic
+kamu siapa,sapaan,synthetic
+min menu apa yang paling laku minggu lalu,tanya_penjualan,synthetic
+oke siap,sapaan,synthetic
+capu aja 5,pesan_menu,synthetic
+stok bahan hari ini gimana,tanya_stok,synthetic
+berapa umur kamu,di_luar_konteks,synthetic
+terima kasih,sapaan,synthetic
+kopi susu kawan aja 1,pesan_menu,synthetic
+kak tambah matcha satu lagi,pesan_menu,synthetic
+halo,sapaan,synthetic
+jualan minggu lalu rame gak,tanya_penjualan,synthetic
+menu bantuan,sapaan,synthetic
+berapa jarak bumi ke bulan,di_luar_konteks,synthetic
+min harga choco hazelnut berapa,tanya_menu_resep,synthetic
+"order satu caramel, tiga kopsu kawan",pesan_menu,synthetic
+pagi min,sapaan,synthetic
+eh total transaksi september berapa,tanya_penjualan,synthetic
+tolong stok sirup kiwi aman kan,tanya_stok,synthetic
+pesan 10 red velvet atas nama Mbak Ayu,pesan_menu,synthetic
+kak 4 coklat hazelnut buat Rina diambil jam 2,pesan_menu,synthetic
+tolong bisa bikin berapa gelas hazelnut lagi,tanya_stok,synthetic
+mau tanya best seller september,tanya_penjualan,synthetic
+met sore,sapaan,synthetic
+skor bola semalam berapa,di_luar_konteks,synthetic
+selamat pagi,sapaan,synthetic
+mau tanya harga semua menu yakult berapa,tanya_menu_resep,synthetic
+halo selamat pagi,sapaan,synthetic
+tes,sapaan,synthetic
+selamat sore,sapaan,synthetic
+takaran macha gimana,tanya_menu_resep,synthetic
+makasih ya,sapaan,synthetic
+pagi,sapaan,synthetic
+tolong catat 2 hazelnut ya,pesan_menu,synthetic
+tolong kopsu pakai bahan apa,tanya_menu_resep,synthetic
+pesan 2 capu atas nama Sari,pesan_menu,synthetic
+punten,sapaan,synthetic
+total transaksi kemarin berapa,tanya_penjualan,synthetic
+min kopsu kejual berapa hari ini,tanya_penjualan,synthetic
+eh mango yakult pakai bahan apa,tanya_menu_resep,synthetic
+terjemahin ke bahasa inggris: selamat pagi,di_luar_konteks,synthetic
+tolong stok bahan hari ini gimana,tanya_stok,synthetic
+tolong stok gudang aman gak,tanya_stok,synthetic
+daftar menu kopi apa saja,tanya_menu_resep,synthetic
+mau tanya kapan harus restock sirup butterscotch,tanya_stok,synthetic
+menu apa yang paling laku hari ini,tanya_penjualan,synthetic
+siang,sapaan,synthetic
+bantuan dong,sapaan,synthetic
+min resep kiwi yakult apa aja,tanya_menu_resep,synthetic
+mau tanya stok bubuk matcha tinggal berapa,tanya_stok,synthetic
+eh kapan harus restock sirup vanilla,tanya_stok,synthetic
+bisa pesan ojek online gak,di_luar_konteks,synthetic
+mau tanya berapa yang bayar tunai minggu lalu,tanya_penjualan,synthetic
+hei,sapaan,synthetic
+eh sisa susu kental manis (skm) berapa,tanya_stok,synthetic
+halo asisten,sapaan,synthetic
+catat pesanan 3 long black dan kopsu kawan,pesan_menu,synthetic
+min omzet hari ini naik atau turun,tanya_penjualan,synthetic
+assalamualaikum,sapaan,synthetic
+"cappuccino 4, capu 2 a/n Andi",pesan_menu,synthetic
+oke thanks,sapaan,synthetic
+eh rekap penjualan oktober,tanya_penjualan,synthetic
+kak kopi susu kawan dua an. Dimas,pesan_menu,synthetic
+hpp amer berapa,tanya_menu_resep,synthetic
+berapa harga emas hari ini,di_luar_konteks,synthetic
+harga bitcoin sekarang,di_luar_konteks,synthetic
+ada bahan yang hampir habis gak,tanya_stok,synthetic
+ada vodka gak kak,di_luar_konteks,synthetic
+add on apa aja yang ada,tanya_menu_resep,synthetic
+siapa pemenang piala dunia,di_luar_konteks,synthetic
+kak transfer masuk berapa september,tanya_penjualan,synthetic
+cara bikin website pakai react,di_luar_konteks,synthetic
+kak harga butterscotch berapa,tanya_menu_resep,synthetic
+kak stok cukup buat bikin berapa choco hazelnut,tanya_stok,synthetic
+lagu yang lagi viral apa,di_luar_konteks,synthetic
+eh pendapatan minggu lalu dibanding sebelumnya,tanya_penjualan,synthetic
+min minta insight penjualan kemarin,tanya_penjualan,synthetic
+margin long black berapa,tanya_menu_resep,synthetic
+promo tiket pesawat,di_luar_konteks,synthetic
+cara masak rendang,di_luar_konteks,synthetic
+buatin puisi cinta dong,di_luar_konteks,synthetic
+kamu bisa apa,sapaan,synthetic
+nonton bola dimana,di_luar_konteks,synthetic
+pemasukan qris bulan ini berapa,tanya_penjualan,synthetic
+eh kapan harus restock sirup kiwi,tanya_stok,synthetic
+minta nomor hp pelanggan,di_luar_konteks,synthetic
+tolong daftar menu kopi apa saja,tanya_menu_resep,synthetic
+kak sisa susu kental manis (skm) berapa,tanya_stok,synthetic
+mau tanya laporan keuangan bulan lalu,tanya_penjualan,synthetic
+eh matcha kejual berapa bulan ini,tanya_penjualan,synthetic
+mau tanya ada bahan yang hampir habis gak,tanya_stok,synthetic
+jual bir gak,di_luar_konteks,synthetic
+makasih min,sapaan,synthetic
+help,sapaan,synthetic
+sip,sapaan,synthetic
+ok makasih,sapaan,synthetic
+kak mau stroberi 1 gelas,pesan_menu,synthetic
+kak input tiga amer panas,pesan_menu,synthetic
+penjualan hari ini gimana,tanya_penjualan,synthetic
+cek stok bubuk matcha,tanya_stok,synthetic
+hallo,sapaan,synthetic
+omzet bulan ini berapa,tanya_penjualan,synthetic
+min jualan oktober rame gak,tanya_penjualan,synthetic
+bubuk cokelat masih cukup gak buat besok,tanya_stok,synthetic
+siapa artis paling terkenal,di_luar_konteks,synthetic
+Sari pesan 2 yakult,pesan_menu,synthetic
+tolong omzet kemarin berapa,tanya_penjualan,synthetic
+tolong pandan pakai susu apa,tanya_menu_resep,synthetic
+eh stok apa yang menipis,tanya_stok,synthetic
+catat pesanan 4 americano dan redvelvet,pesan_menu,synthetic
+tolong stok bubuk matcha aman kan,tanya_stok,synthetic
+komposisi kopsu apa,tanya_menu_resep,synthetic
+eh kapan harus restock sirup butterscotch,tanya_stok,synthetic
+rekap penjualan september,tanya_penjualan,synthetic
+min input 3 butterscotch panas,pesan_menu,synthetic
+sirup caramel udah di bawah minimum belum,tanya_stok,synthetic
+eh sirup strawberry masih ada gak,tanya_stok,synthetic
+rekomendasi tempat liburan,di_luar_konteks,synthetic
+penjualan minggu lalu gimana,tanya_penjualan,synthetic
+bahan apa yang harus dibeli,tanya_stok,synthetic
+"kak amer tiga, kosu pisang 1 a/n Sari",pesan_menu,synthetic
+"min pesanan rapat lt 3: tiga kopsu jawa, 10 stroberi",pesan_menu,synthetic
+eh stok gudang aman gak,tanya_stok,synthetic
+min rekap penjualan bulan lalu,tanya_penjualan,synthetic
+tolong kerjain pr matematika,di_luar_konteks,synthetic
+duax kopi susu pisang,pesan_menu,synthetic
+min chococinno berapa harganya,tanya_menu_resep,synthetic
+selamat siang min,sapaan,synthetic
+3 cup choco banana es,pesan_menu,synthetic
+eh laporan keuangan bulan lalu,tanya_penjualan,synthetic
+rekomendasi film bagus,di_luar_konteks,synthetic
+mau tanya berapa harga extra espresso,tanya_menu_resep,synthetic
+obat sakit kepala apa,di_luar_konteks,synthetic
+2 strawberry less sugar,pesan_menu,synthetic
+siap terima kasih,sapaan,synthetic
+4 kopi susu jawa,pesan_menu,synthetic
+ibukota australia apa,di_luar_konteks,synthetic
+"min order 5 lychee yakult, satu red velvet",pesan_menu,synthetic
+eh lb masih dijual gak,tanya_menu_resep,synthetic
+mau tanya red velvet masih dijual gak,tanya_menu_resep,synthetic
+kak stok sirup mangga aman kan,tanya_stok,synthetic
+"order 1 kopsu, satu yakult mangga",pesan_menu,synthetic
+thanks,sapaan,synthetic
+tulis esai tentang politik,di_luar_konteks,synthetic
+1 kopsu sama 1 amer,pesan_menu,synthetic
+jadwal kereta ke bandung,di_luar_konteks,synthetic
+"pesanan rapat lt 3: 2 yakult, 3 coklat hazelnut",pesan_menu,synthetic
+test test,sapaan,synthetic
+eh minta insight penjualan september,tanya_penjualan,synthetic
+mau tanya add on apa aja yang ada,tanya_menu_resep,synthetic
+kak takaran choco origin gimana,tanya_menu_resep,synthetic
+min stok sirup kiwi aman kan,tanya_stok,synthetic
+kak menu yang paling murah apa,tanya_menu_resep,synthetic
+mau tanya bahan apa yang stoknya habis,tanya_stok,synthetic
+sore kak,sapaan,synthetic
+kak bikinin capu 3 buat Dimas,pesan_menu,synthetic
+kak kosu pisang berapa harganya,tanya_menu_resep,synthetic
+mau tanya stok apa yang menipis,tanya_stok,synthetic
+bikinin caption instagram,di_luar_konteks,synthetic
+minta yakult mangga satu ya min,pesan_menu,synthetic
+mau tanya menu apa yang paling untung,tanya_menu_resep,synthetic
+eh omzet bulan ini naik atau turun,tanya_penjualan,synthetic
+cuaca jakarta besok gimana,di_luar_konteks,synthetic
+catat pesanan 5 coklat hazelnut dan americano,pesan_menu,synthetic
+3 lychee yakult sama dua americano,pesan_menu,synthetic
+stok apa yang menipis,tanya_stok,synthetic
+good morning,sapaan,synthetic
+hai,sapaan,synthetic
+kak modal long black berapa,tanya_menu_resep,synthetic
+halo bisa bantu apa aja,sapaan,synthetic
+"long black 4, choco hazelnut 10 a/n Bu Lia",pesan_menu,synthetic
+tolong jualan september rame gak,tanya_penjualan,synthetic
+kasih tau resep nasi goreng,di_luar_konteks,synthetic
+rekomendasi hp murah,di_luar_konteks,synthetic
+minta stroberi tiga ya min,pesan_menu,synthetic
+kak ada menu non kopi apa aja,tanya_menu_resep,synthetic
+min resep coklat hazelnut apa aja,tanya_menu_resep,synthetic
+menu terlaris hari ini apa,tanya_penjualan,synthetic
+kak Bu Lia pesan 3 mango yakult,pesan_menu,synthetic
+kak berapa transaksi dari chatbot september,tanya_penjualan,synthetic
+hai kak,sapaan,synthetic
+bagusnya investasi saham apa,di_luar_konteks,synthetic
+kapan harus restock sirup caramel,tanya_stok,synthetic
+kemarin laku berapa gelas,tanya_penjualan,synthetic
+makasih banyak,sapaan,synthetic
+min americano aja dua,pesan_menu,synthetic
+kak penjualan bulan ini gimana,tanya_penjualan,synthetic
+cara ngurus ktp hilang,di_luar_konteks,synthetic

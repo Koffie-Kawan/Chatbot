@@ -1,0 +1,340 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "n": 30,
+    "rule_correct": 30,
+    "gemini_answered": 28,
+    "gemini_correct": 28,
+    "gemini_errors": [
+      "LLM_ERROR",
+      "LLM_TIMEOUT"
+    ],
+    "rule_correct_on_same_subset": 28,
+    "latency_median_s": 4.39,
+    "latency_max_s": 13.79,
+    "per_category": {
+      "lengkap": {
+        "rule": "10/10",
+        "gemini": "9/9"
+      },
+      "slang": {
+        "rule": "5/5",
+        "gemini": "5/5"
+      },
+      "salah_ketik": {
+        "rule": "5/5",
+        "gemini": "4/4"
+      },
+      "tidak_lengkap": {
+        "rule": "5/5",
+        "gemini": "5/5"
+      },
+      "tidak_dikenal": {
+        "rule": "5/5",
+        "gemini": "5/5"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "kategori": "lengkap",
+      "text": "2 kopi susu jawa",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": null,
+      "gemini_note": "LLM_ERROR",
+      "gemini_error": "LLM_ERROR"
+    },
+    {
+      "id": 2,
+      "kategori": "lengkap",
+      "text": "1 americano sama 1 cappuccino",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 3,
+      "kategori": "lengkap",
+      "text": "pesan 3 matcha atas nama Rina",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 4,
+      "kategori": "lengkap",
+      "text": "coffee latte 2, long black 1",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 5,
+      "kategori": "lengkap",
+      "text": "tolong catat 4 choco banana buat bu wati",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 6,
+      "kategori": "lengkap",
+      "text": "mango yakult dua sama lychee yakult satu",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 7,
+      "kategori": "lengkap",
+      "text": "1 redvelvet 1 strawberry 1 vanilla",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 8,
+      "kategori": "lengkap",
+      "text": "pesanan rapat lt 3: 5 kopi susu kawan, 5 americano",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 9,
+      "kategori": "lengkap",
+      "text": "2x butterscotch a/n Dimas",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 10,
+      "kategori": "lengkap",
+      "text": "kopi susu pisang 1 plus extra espresso 1",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 11,
+      "kategori": "slang",
+      "text": "2 kopsu jawa 1 amer an. Budi",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 12,
+      "kategori": "slang",
+      "text": "kosu kawan 3",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 13,
+      "kategori": "slang",
+      "text": "capu panas satu",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 14,
+      "kategori": "slang",
+      "text": "lb 2 sama macha 1",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 15,
+      "kategori": "slang",
+      "text": "coklat hazelnut dua",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 16,
+      "kategori": "salah_ketik",
+      "text": "2 kopi susu jawwa",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": null,
+      "gemini_note": "LLM_TIMEOUT",
+      "gemini_error": "LLM_TIMEOUT"
+    },
+    {
+      "id": 17,
+      "kategori": "salah_ketik",
+      "text": "chococino 1",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 18,
+      "kategori": "salah_ketik",
+      "text": "3 amerikano",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 19,
+      "kategori": "salah_ketik",
+      "text": "stroberi satu sama karamel satu",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 20,
+      "kategori": "salah_ketik",
+      "text": "capucino 2 a/n Fajar",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 21,
+      "kategori": "tidak_lengkap",
+      "text": "kopi susu 2",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 22,
+      "kategori": "tidak_lengkap",
+      "text": "yakult",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 23,
+      "kategori": "tidak_lengkap",
+      "text": "kopi susu 3 sama matcha",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 24,
+      "kategori": "tidak_lengkap",
+      "text": "mau pesan dong",
+      "rule_ok": true,
+      "rule_note": "dialihkan ke input manual",
+      "gemini_ok": true,
+      "gemini_note": "dialihkan ke input manual",
+      "gemini_error": null
+    },
+    {
+      "id": 25,
+      "kategori": "tidak_lengkap",
+      "text": "hazelnut 2",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 26,
+      "kategori": "tidak_dikenal",
+      "text": "nasi goreng 2",
+      "rule_ok": true,
+      "rule_note": "dialihkan ke input manual",
+      "gemini_ok": true,
+      "gemini_note": "dialihkan ke input manual",
+      "gemini_error": null
+    },
+    {
+      "id": 27,
+      "kategori": "tidak_dikenal",
+      "text": "1 americano sama 1 croissant",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 28,
+      "kategori": "tidak_dikenal",
+      "text": "es teh manis 3",
+      "rule_ok": true,
+      "rule_note": "dialihkan ke input manual",
+      "gemini_ok": true,
+      "gemini_note": "dialihkan ke input manual",
+      "gemini_error": null
+    },
+    {
+      "id": 29,
+      "kategori": "tidak_dikenal",
+      "text": "2 kopsu jawa sama 1 bir",
+      "rule_ok": true,
+      "rule_note": "sesuai",
+      "gemini_ok": true,
+      "gemini_note": "sesuai",
+      "gemini_error": null
+    },
+    {
+      "id": 30,
+      "kategori": "tidak_dikenal",
+      "text": "matcha latte boba 1",
+      "rule_ok": true,
+      "rule_note": "ditandai untuk dicek kasir",
+      "gemini_ok": true,
+      "gemini_note": "ditandai untuk dicek kasir",
+      "gemini_error": null
+    }
+  ]
+}

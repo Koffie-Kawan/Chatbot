@@ -1,0 +1,22 @@
+[
+  {"id": 1, "kategori": "koreksi", "text": "3 americano eh ralat jadi 2 aja", "expect": {"items": {"m16": 2}}},
+  {"id": 2, "kategori": "koreksi", "text": "kopsu kawan 2, eh yang satu ganti kopsu jawa", "expect": {"items": {"m1": 1, "m2": 1}}},
+  {"id": 3, "kategori": "jumlah_kata", "text": "selusin kopi susu kawan buat rapat direksi", "expect": {"items": {"m1": 12}}},
+  {"id": 4, "kategori": "jumlah_kata", "text": "matcha sepuluh gelas a/n Pak Hendra", "expect": {"items": {"m14": 10}, "customer": "Pak Hendra"}},
+  {"id": 5, "kategori": "jumlah_kata", "text": "americano sama long black masing-masing 2", "expect": {"items": {"m16": 2, "m17": 2}}},
+  {"id": 6, "kategori": "catatan", "text": "2 coffee latte less sugar, 1 cappuccino panas, atas nama Sinta", "expect": {"items": {"m19": 2, "m18": 1}, "customer": "Sinta"}},
+  {"id": 7, "kategori": "catatan", "text": "choco banana 1 esnya dikit, strawberry 1 no ice", "expect": {"items": {"m8": 1, "m15": 1}}},
+  {"id": 8, "kategori": "kalimat_panjang", "text": "mbak tolong dicatat ya, dari ruang rapat lantai 5 minta kopi susu jawa tiga, americano dua, sama satu matcha", "expect": {"items": {"m2": 3, "m16": 2, "m14": 1}}},
+  {"id": 9, "kategori": "kalimat_panjang", "text": "buat bu ani: 1 redvelvet. buat pak joko: 2 kopsu pisang", "expect": {"items": {"m13": 1, "m3": 2}}},
+  {"id": 10, "kategori": "slang", "text": "amer 1 cappu 1 kopsu 1", "expect": {"ambiguous": ["m1", "m2", "m3"], "items": {"m16": 1, "m18": 1}}},
+  {"id": 11, "kategori": "slang", "text": "es kopsu jawa dua ya kak", "expect": {"items": {"m2": 2}}},
+  {"id": 12, "kategori": "salah_ketik", "text": "2 capuccinno 1 americanno", "expect": {"items": {"m18": 2, "m16": 1}}},
+  {"id": 13, "kategori": "salah_ketik", "text": "butterscoth 3", "expect": {"items": {"m24": 3}}},
+  {"id": 14, "kategori": "salah_ketik", "text": "1 choco hazelnu sama 1 red velvet", "expect": {"items": {"m9": 1, "m13": 1}}},
+  {"id": 15, "kategori": "add_on", "text": "coffee latte 1 tambah extra shot espresso", "expect": {"items": {"m19": 1, "m25": 1}}},
+  {"id": 16, "kategori": "tidak_dikenal", "text": "2 matcha sama 1 roti bakar", "expect": {"items": {"m14": 2}, "unknown": true}},
+  {"id": 17, "kategori": "tidak_dikenal", "text": "jus alpukat 1", "expect": {"any_flag": true}},
+  {"id": 18, "kategori": "tidak_lengkap", "text": "yakult 2", "expect": {"items": {"m4": 2}}},
+  {"id": 19, "kategori": "tidak_lengkap", "text": "choco 2", "expect": {"ambiguous": ["m8", "m9", "m10", "m12"]}},
+  {"id": 20, "kategori": "tidak_lengkap", "text": "pesan kopi", "expect": {"any_flag": true}}
+]

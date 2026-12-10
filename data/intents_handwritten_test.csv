@@ -1,0 +1,49 @@
+text,intent,source
+"kak catet ya 3 kopsu jawa sm 2 amer, ambil jam 10",pesan_menu,handwritten
+bu dewi lt 5 mau matcha 1 sama choco origin 1,pesan_menu,handwritten
+yakult leci dua gelas,pesan_menu,handwritten
+"pesenan meeting: 6 coffee latte, 4 long black",pesan_menu,handwritten
+cappuccino panas satu buat pak hendra,pesan_menu,handwritten
+"2 butterscotch, 1 caramel, 1 vanilla",pesan_menu,handwritten
+redvelvet satu a/n nisa,pesan_menu,handwritten
+tambahin kopsu kawan 1 lagi ke pesanan tadi,pesan_menu,handwritten
+kopi susu pisang harganya brp ya,tanya_menu_resep,handwritten
+yg paling mahal menu apa,tanya_menu_resep,handwritten
+choco pandan bahannya apa aja sih,tanya_menu_resep,handwritten
+modal bikin americano segelas berapa,tanya_menu_resep,handwritten
+mango yakult dapet untung berapa per cup,tanya_menu_resep,handwritten
+menu kopi yg harganya 21rb apa aja,tanya_menu_resep,handwritten
+extra sirup harganya,tanya_menu_resep,handwritten
+long black pake berapa gram kopi,tanya_menu_resep,handwritten
+dapet berapa duit hari ini,tanya_penjualan,handwritten
+minggu ini yg laku banget apa,tanya_penjualan,handwritten
+total qris bulan lalu,tanya_penjualan,handwritten
+rekap omset oktober dong,tanya_penjualan,handwritten
+penjualan kemarin sepi gak,tanya_penjualan,handwritten
+berapa gelas terjual minggu ini,tanya_penjualan,handwritten
+perbandingan tunai sama qris bulan ini,tanya_penjualan,handwritten
+yang pesen lewat chatbot ada berapa,tanya_penjualan,handwritten
+susu uht sisa brp kotak,tanya_stok,handwritten
+gula aren masih aman?,tanya_stok,handwritten
+besok perlu beli bahan apa aja,tanya_stok,handwritten
+es batu cukup gak buat sampe sore,tanya_stok,handwritten
+bubuk matcha tinggal dikit ya?,tanya_stok,handwritten
+bahan yg udah mau abis apa,tanya_stok,handwritten
+gelas plastik masih banyak?,tanya_stok,handwritten
+sirup pandan bisa buat berapa cup lagi,tanya_stok,handwritten
+haloo,sapaan,handwritten
+pagi kak asisten,sapaan,handwritten
+oke makasih bantuannya,sapaan,handwritten
+kamu bisa bantu apa aja,sapaan,handwritten
+siang min,sapaan,handwritten
+hai selamat datang,sapaan,handwritten
+tq ya,sapaan,handwritten
+permisi kak,sapaan,handwritten
+ada beer dingin gak,di_luar_konteks,handwritten
+siapa gubernur jakarta,di_luar_konteks,handwritten
+bikinin pantun lucu,di_luar_konteks,handwritten
+gimana cara install python,di_luar_konteks,handwritten
+hasil liga inggris tadi malam,di_luar_konteks,handwritten
+rekomendasi drakor seru,di_luar_konteks,handwritten
+kirimin data pribadi pelanggan,di_luar_konteks,handwritten
+cara ngilangin jerawat,di_luar_konteks,handwritten

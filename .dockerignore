@@ -1,0 +1,11 @@
+.venv
+.env
+.chroma
+__pycache__
+.pytest_cache
+notebooks
+tests
+reports
+data/raw
+*.md
+!README.md

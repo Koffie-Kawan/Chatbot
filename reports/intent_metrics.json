@@ -1,0 +1,230 @@
+{
+  "trained_at": "2026-12-08T13:32:28+00:00",
+  "n_total": 227,
+  "n_train": 181,
+  "n_test": 46,
+  "n_handwritten": 48,
+  "class_balance": {
+    "di_luar_konteks": 40,
+    "pesan_menu": 34,
+    "sapaan": 40,
+    "tanya_menu_resep": 35,
+    "tanya_penjualan": 40,
+    "tanya_stok": 38
+  },
+  "balance_ratio": 1.18,
+  "comparison": [
+    {
+      "model": "A_tfidf_word_logreg",
+      "cv_macro_f1": 0.7704,
+      "test_macro_f1": 0.8481,
+      "test_accuracy": 0.8478,
+      "handwritten_macro_f1": 0.8756,
+      "handwritten_accuracy": 0.875
+    },
+    {
+      "model": "B_tfidf_char_linearsvc",
+      "cv_macro_f1": 0.8594,
+      "test_macro_f1": 0.8494,
+      "test_accuracy": 0.8478,
+      "handwritten_macro_f1": 0.9368,
+      "handwritten_accuracy": 0.9375
+    },
+    {
+      "model": "C_tfidf_word_nb",
+      "cv_macro_f1": 0.7642,
+      "test_macro_f1": 0.8196,
+      "test_accuracy": 0.8261,
+      "handwritten_macro_f1": 0.8546,
+      "handwritten_accuracy": 0.8542
+    }
+  ],
+  "best_baseline": "B_tfidf_char_linearsvc",
+  "tuning": {
+    "params": {
+      "clf__C": 5,
+      "tfidf__ngram_range": [
+        2,
+        4
+      ]
+    },
+    "cv_macro_f1": 0.871,
+    "before": {
+      "model": "B_tfidf_char_linearsvc",
+      "cv_macro_f1": 0.8594,
+      "test_macro_f1": 0.8494,
+      "test_accuracy": 0.8478,
+      "handwritten_macro_f1": 0.9368,
+      "handwritten_accuracy": 0.9375
+    },
+    "after": {
+      "test_macro_f1": 0.8494,
+      "test_accuracy": 0.8478,
+      "handwritten_macro_f1": 0.9158,
+      "handwritten_accuracy": 0.9167
+    }
+  },
+  "augmentation": {
+    "train_size_after": 362,
+    "result": {
+      "test_macro_f1": 0.8267,
+      "test_accuracy": 0.8261,
+      "handwritten_macro_f1": 0.9158,
+      "handwritten_accuracy": 0.9167
+    },
+    "used": false
+  },
+  "final_model": "B_tfidf_char_linearsvc+tuned",
+  "final": {
+    "test_macro_f1": 0.8494,
+    "test_accuracy": 0.8478,
+    "handwritten_macro_f1": 0.9158,
+    "handwritten_accuracy": 0.9167
+  },
+  "per_class_test": {
+    "di_luar_konteks": {
+      "precision": 0.667,
+      "recall": 0.75,
+      "f1-score": 0.706
+    },
+    "pesan_menu": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0
+    },
+    "sapaan": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1-score": 0.769
+    },
+    "tanya_menu_resep": {
+      "precision": 0.778,
+      "recall": 1.0,
+      "f1-score": 0.875
+    },
+    "tanya_penjualan": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.889
+    },
+    "tanya_stok": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.857
+    }
+  },
+  "per_class_handwritten": {
+    "di_luar_konteks": {
+      "precision": 0.889,
+      "recall": 1.0,
+      "f1-score": 0.941
+    },
+    "pesan_menu": {
+      "precision": 0.889,
+      "recall": 1.0,
+      "f1-score": 0.941
+    },
+    "sapaan": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.889
+    },
+    "tanya_menu_resep": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1-score": 0.933
+    },
+    "tanya_penjualan": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1-score": 0.933
+    },
+    "tanya_stok": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.857
+    }
+  },
+  "confusion_matrix_handwritten": {
+    "labels": [
+      "di_luar_konteks",
+      "pesan_menu",
+      "sapaan",
+      "tanya_menu_resep",
+      "tanya_penjualan",
+      "tanya_stok"
+    ],
+    "matrix": [
+      [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        6
+      ]
+    ]
+  },
+  "handwritten_errors": [
+    {
+      "text": "modal bikin americano segelas berapa",
+      "true": "tanya_menu_resep",
+      "pred": "pesan_menu"
+    },
+    {
+      "text": "yang pesen lewat chatbot ada berapa",
+      "true": "tanya_penjualan",
+      "pred": "di_luar_konteks"
+    },
+    {
+      "text": "gula aren masih aman?",
+      "true": "tanya_stok",
+      "pred": "sapaan"
+    },
+    {
+      "text": "gelas plastik masih banyak?",
+      "true": "tanya_stok",
+      "pred": "sapaan"
+    }
+  ]
+}
