@@ -96,7 +96,7 @@ Keterbatasan: data sintetis tidak mewakili seluruh gaya bahasa nyata, dan percak
 
 ## 5. Model klasifikasi intent (Main Quest)
 
-**Intent:** `pesan_menu`, `tanya_menu_resep`, `tanya_penjualan`, `tanya_stok`, `sapaan`, `di_luar_konteks`.
+**Intent (6 dari model):** `pesan_menu`, `tanya_menu_resep`, `tanya_penjualan`, `tanya_stok`, `sapaan`, `di_luar_konteks`. Ditambah `di_luar_kemampuan` dari aturan guardrail (bukan dari model), untuk urusan usaha yang datanya tidak ada di sistem.
 
 ### 5.1 Preprocessing
 Dilakukan oleh `app/preprocess.py`, **sama persis** saat training dan inference:

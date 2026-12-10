@@ -15,6 +15,8 @@ FE menampilkan reply; jika ada order_draft → tombol [Konfirmasi] [Ubah]
   └─ Konfirmasi → POST /api/v1/orders (endpoint yang SUDAH ADA, source:"Chatbot", raw_text: pesan asli)
 ```
 
+**Dua jalur diterima, backend yang memilih:** `/api/v1/ai/inference` (FE menyusun `context`, **jalur yang dipakai FE sekarang**) dan `/api/v1/ai/chat` di atas (backend menyusun `context` dari DB, diusulkan). AI service tidak berubah untuk keduanya.
+
 AI service **tidak pernah menulis ke database**. Pesanan baru tersimpan setelah kasir menekan Konfirmasi, dan stok baru terpotong saat pembayaran (`POST /orders/:id/pay`). Dengan begitu pesanan iseng tidak memotong stok.
 
 ## 2. Endpoint AI service
@@ -80,7 +82,7 @@ Response `200`:
 
 | Field result | Arti untuk FE |
 |---|---|
-| `intent` | `pesan_menu`, `tanya_menu_resep`, `tanya_penjualan`, `tanya_stok`, `sapaan`, `di_luar_konteks` |
+| `intent` | `pesan_menu`, `tanya_menu_resep`, `tanya_penjualan`, `tanya_stok`, `sapaan`, `di_luar_konteks`, `di_luar_kemampuan` (terkait usaha tapi datanya tidak ada di sistem, mis. kehadiran/gaji: tampilkan `reply` apa adanya, tanpa tombol Konfirmasi) |
 | `reply` | Teks yang ditampilkan di bubble chat (selalu ada) |
 | `order_draft` | Hanya untuk `pesan_menu`. Bentuknya sama dengan `parseOrder()` di `src/utils/chatParser.js` + `customer`, `total`, `note` |
 | `order_draft.ambiguous` | Tampilkan chip pilihan menu; setelah dipilih masukkan ke items dengan `qty` |
