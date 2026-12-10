@@ -10,6 +10,7 @@ from app.business import analytics
 from app.catalog import bahan_info, default_menus
 from app.config import get_settings
 from app.extraction.order import draft_reply, extract_order
+from app.extraction.rule_parser import parse_order
 from app.fuzzy import correct_keywords
 from app.intent.classifier import classify
 from app.llm import gemini, prompts
@@ -89,7 +90,8 @@ def handle_chat(p: ChatPayload) -> dict:
         return {**base, "intent": "di_luar_konteks", "reply": blocked}
 
     # Masih terkait usaha tapi data/fiturnya tidak ada di sistem, atau aksi tulis (AI read-only)
-    out_of_system = guardrails.scope_check(msg)
+    is_order = intent == "pesan_menu" and bool(parse_order(p.message, menus)["items"])
+    out_of_system = guardrails.scope_check(msg, is_order=is_order)
     if out_of_system:
         return {**base, "intent": "di_luar_kemampuan", "reply": out_of_system}
 

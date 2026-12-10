@@ -31,7 +31,7 @@ _W = r"(tambah|tambahin|ubah|ganti|edit|hapus|nonaktifkan|aktifkan|naikin|turuni
 SCOPE_RULES: list[tuple[re.Pattern, str]] = [
     (re.compile(r"\b(hadir|kehadiran|absen|absensi|presensi|yang jaga|siapa (yang )?jaga|masuk kerja|izin sakit|cuti)\b"),
      "Data kehadiran dan jadwal karyawan belum dicatat di sistem Koffie Kawan, jadi saya belum bisa menjawabnya. "
-     "Yang tercatat hanya nama kasir pada setiap transaksi; coba tanya \"berapa transaksi yang dilayani kasir hari ini?\"."),
+     "Yang bisa saya bantu: data transaksi, misalnya \"berapa transaksi hari ini?\" (khusus Pemilik)."),
     (re.compile(r"\b(shift|jadwal (karyawan|kerja|jaga)|roster)\b"),
      "Jadwal shift karyawan belum dicatat di sistem (fitur kehadiran/jadwal belum termasuk MVP), jadi belum bisa saya jawab."),
     (re.compile(r"\b(gaji|upah|thr|bonus karyawan|lembur|honor)\b"),
@@ -69,9 +69,11 @@ SCOPE_RULES: list[tuple[re.Pattern, str]] = [
 ]
 
 
-def scope_check(text: str) -> str | None:
+def scope_check(text: str, is_order: bool = False) -> str | None:
+    """is_order: teks berisi pesanan yang terbaca; aturan kehadiran & shift (2 aturan pertama) dilewati,
+    supaya "5 kopsu buat peserta yang hadir rapat" tetap jadi pesanan."""
     q = normalize(text)
-    for pattern, message in SCOPE_RULES:
+    for pattern, message in SCOPE_RULES[2:] if is_order else SCOPE_RULES:
         if pattern.search(q):
             return message
     return None
