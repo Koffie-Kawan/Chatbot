@@ -10,6 +10,7 @@ from app.business import analytics
 from app.catalog import bahan_info, default_menus
 from app.config import get_settings
 from app.extraction.order import draft_reply, extract_order
+from app.fuzzy import correct_keywords
 from app.intent.classifier import classify
 from app.llm import gemini, prompts
 from app.preprocess import normalize
@@ -73,65 +74,68 @@ def handle_chat(p: ChatPayload) -> dict:
     ctx = p.context
     menus = [m.model_dump() for m in ctx.menus] if ctx.menus else default_menus()
     menu_names = [m["nama"] for m in menus]
+    # typo kata kunci domain dikoreksi untuk routing & agregasi; ekstraksi pesanan tetap pakai teks asli
+    msg = correct_keywords(p.message, protect={w for n in menu_names for w in normalize(n).split()})
 
-    cls = classify(p.message, menu_names + ["kopi susu", "yakult", "choco", "latte", "espresso"])
+    cls = classify(msg, menu_names + ["kopi susu", "yakult", "choco", "latte", "espresso"])
     intent, conf = cls["intent"], cls["confidence"]
     base = {"intent": intent, "confidence": conf, "order_draft": None, "sources": [],
             "needs_manual_input": False, "fallback_used": False}
 
     # Guardrail kata kunci (alkohol, data sensitif) - kecuali di dalam pesanan, karena item terlarang
     # cukup masuk daftar "unknown" draft pesanan.
-    blocked = guardrails.check(p.message)
+    blocked = guardrails.check(msg)
     if blocked and intent != "pesan_menu":
         return {**base, "intent": "di_luar_konteks", "reply": blocked}
 
     # Masih terkait usaha tapi data/fiturnya tidak ada di sistem, atau aksi tulis (AI read-only)
-    out_of_system = guardrails.scope_check(p.message)
+    out_of_system = guardrails.scope_check(msg)
     if out_of_system:
         return {**base, "intent": "di_luar_kemampuan", "reply": out_of_system}
 
     # Harga beli bahan baku ("harga beli susu uht berapa?") -> fakta dari sheet Data Bahan Baku
-    price = analytics.bahan_price_facts(p.message)
+    price = analytics.bahan_price_facts(msg)
     if price:
-        reply, fb = _phrase(p.message, price)
+        reply, fb = _phrase(msg, price)
         return {**base, "intent": "tanya_menu_resep", "reply": reply, "fallback_used": fb,
                 "sources": [{"source": "bahan.md", "title": "harga beli bahan"}]}
 
     # Peringkat margin/HPP antar menu ("menu dengan margin paling besar apa?") -> dihitung dari data
-    ranking = analytics.margin_ranking_facts(p.message, menus)
+    ranking = analytics.margin_ranking_facts(msg, menus)
     if ranking:
-        reply, fb = _phrase(p.message, ranking)
+        reply, fb = _phrase(msg, ranking)
         return {**base, "intent": "tanya_menu_resep", "reply": reply, "fallback_used": fb,
                 "sources": [{"source": "resep_hpp.md", "title": "HPP & margin per menu"}]}
 
     # Tanya HPP/modal/margin untuk sesuatu yang bukan menu ("HPP croissant?") -> jawab jujur, bukan menolak umum.
     # Sengaja TIDAK mencakup "resep": "resep rendang gimana?" adalah pertanyaan masak umum -> penolakan biasa.
-    if (re.search(r"\b(hpp|modal|margin)(nya)?\b", normalize(p.message))
-            and not analytics._match_menu(p.message)
-            and not any(re.search(rf"\b{re.escape(normalize(n))}\b", normalize(p.message)) for n in menu_names)):
+    if (re.search(r"\b(hpp|modal|margin)(nya)?\b", normalize(msg))
+            and not analytics._match_menu(msg)
+            and not any(re.search(rf"\b{re.escape(normalize(n))}\b", normalize(msg)) for n in menu_names)):
         return {**base, "intent": "tanya_menu_resep",
                 "reply": "Menu yang ditanyakan tidak ada di daftar menu Koffie Kawan, jadi HPP dan marginnya tidak tersedia. "
                          "Coba sebut nama menu yang ada, misalnya \"HPP Kopi Susu Kawan\" atau \"resep Matcha\"."}
 
     # Menyebut nama bahan + kata kunci stok ("susu uht tinggal berapa?") -> tanya_stok
-    stock_names = [x.nama for x in (ctx.stock or [])] + [b["nama"] for b in bahan_info().values()]
-    if _mentions_stock(p.message, stock_names):
+    # "bahan" generik juga dihitung ("bahan yang mau habis apa aja?")
+    stock_names = [x.nama for x in (ctx.stock or [])] + [b["nama"] for b in bahan_info().values()] + ["bahan"]
+    if _mentions_stock(msg, stock_names):
         intent, conf = "tanya_stok", max(conf, s.intent_min_confidence)
         base["intent"] = intent
 
     # Teks yang HANYA berisi nama menu + jumlah (mis. "yakult", "matcha 2") di chat admin = input pesanan.
-    if intent != "pesan_menu" and _only_menu_and_qty(p.message, menu_names):
+    if intent != "pesan_menu" and _only_menu_and_qty(msg, menu_names):
         intent = "pesan_menu"
     # Classifier ragu tapi ada kata kerja pesanan ("mau pesan dong") -> alur pesanan; tanpa item jelas,
     # alur itu sendiri yang mengarahkan kasir ke input manual.
     if (intent == "di_luar_konteks" and conf < s.intent_min_confidence and not blocked
-            and re.search(r"\b(pesan|pesanan|order|catat|beli)\b", normalize(p.message))):
+            and re.search(r"\b(pesan|pesanan|order|catat|beli)\b", normalize(msg))):
         intent = "pesan_menu"
 
     if conf < s.intent_min_confidence and intent not in ("sapaan", "pesan_menu", "di_luar_konteks"):
         # Classifier ragu: kalau teksnya memuat nama menu + angka, anggap pesanan (paling sering terjadi
         # di kasir); kalau tidak, minta pengguna memperjelas / pakai input manual.
-        if re.search(r"\d", normalize(p.message)) and any(normalize(n) in normalize(p.message) for n in menu_names):
+        if re.search(r"\d", normalize(msg)) and any(normalize(n) in normalize(msg) for n in menu_names):
             intent = "pesan_menu"
         else:
             return {**base, "needs_manual_input": True,
@@ -149,28 +153,28 @@ def handle_chat(p: ChatPayload) -> dict:
     if intent == "tanya_menu_resep":
         # Pertanyaan spesifik 1 menu (harga/resep/HPP) dijawab deterministik dari data;
         # pertanyaan umum ("menu non kopi apa aja", "paling untung") lewat RAG.
-        facts = analytics.menu_facts(p.message, menus)
+        facts = analytics.menu_facts(msg, menus)
         if facts:
-            reply, fb = _phrase(p.message, facts)
+            reply, fb = _phrase(msg, facts)
             return {**base, "reply": reply, "fallback_used": fb,
                     "sources": [{"source": "resep_hpp.md / menu DB", "title": "data menu"}]}
-        rag = get_retriever().answer(p.message)
+        rag = get_retriever().answer(msg)
         return {**base, "reply": rag["reply"], "sources": rag["sources"], "fallback_used": rag["fallback_used"]}
 
     if intent == "tanya_penjualan":
         if ctx.role != "pemilik":
             return {**base, "reply": OWNER_ONLY}
-        facts, _ = analytics.sales_facts(p.message, ctx.model_dump(), _today(ctx))
-        reply, fb = _phrase(p.message, facts)
+        facts, _ = analytics.sales_facts(msg, ctx.model_dump(), _today(ctx))
+        reply, fb = _phrase(msg, facts)
         return {**base, "reply": reply, "fallback_used": fb}
 
     if intent == "tanya_stok":
-        facts = analytics.stock_facts(p.message, ctx.model_dump())
-        reply, fb = _phrase(p.message, facts)
+        facts = analytics.stock_facts(msg, ctx.model_dump())
+        reply, fb = _phrase(msg, facts)
         return {**base, "reply": reply, "fallback_used": fb}
 
     if intent == "sapaan":
-        q = normalize(p.message)
+        q = normalize(msg)
         return {**base, "reply": THANKS if re.search(r"makasih|terima kasih|thanks|thank|tq|sip|oke", q) else GREETING}
 
     return {**base, "reply": guardrails.REFUSAL}

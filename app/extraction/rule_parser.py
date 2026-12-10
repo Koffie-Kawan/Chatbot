@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 
+from app.fuzzy import _lev
 from app.preprocess import NUM_WORDS, normalize
 
 STOP = {
@@ -25,20 +26,6 @@ STOP = {
 }
 UNIT_WORDS = {"gelas", "cup", "porsi", "buah", "pcs", "biji"}
 _CUSTOMER = re.compile(r"\batas nama\s+([a-z][a-z ]{0,30}?)(?=\s+(?:lt|lantai|meja|ruang|jam|di)\b|$)")
-
-
-def _lev(a: str, b: str) -> int:
-    if not a:
-        return len(b)
-    if not b:
-        return len(a)
-    prev = list(range(len(b) + 1))
-    for i in range(1, len(a) + 1):
-        cur = [i]
-        for j in range(1, len(b) + 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1])))
-        prev = cur
-    return prev[-1]
 
 
 def _sim(a: str, b: str) -> float:
@@ -68,21 +55,19 @@ def parse_order(text: str, menus: list[dict]) -> dict:
     used = [False] * len(tokens)
     found: list[dict] = []
 
-    # 1a) nama menu persis (nama terpanjang diutamakan)
-    for d in defs:
-        n = len(d["toks"])
-        i = 0
-        while i + n <= len(tokens):
-            if not any(used[i:i + n]) and tokens[i:i + n] == d["toks"]:
-                for k in range(i, i + n):
-                    used[k] = True
-                found.append({"m": d["m"], "start": i, "end": i + n - 1})
-                i += n
-            else:
-                i += 1
-
-    # 1b) toleransi salah ketik: hanya jika pemenangnya jelas
-    for ln in (3, 2, 1):
+    # 1) per panjang nama (terpanjang dulu): persis, lalu toleransi salah ketik. Urutan ini mencegah
+    #    nama pendek yang persis ("yakult") mencuri token dari nama panjang yang salah ketik ("lichee yakult").
+    for ln in sorted({len(d["toks"]) for d in defs}, reverse=True):
+        for d in (d for d in defs if len(d["toks"]) == ln):
+            i = 0
+            while i + ln <= len(tokens):
+                if not any(used[i:i + ln]) and tokens[i:i + ln] == d["toks"]:
+                    for k in range(i, i + ln):
+                        used[k] = True
+                    found.append({"m": d["m"], "start": i, "end": i + ln - 1})
+                    i += ln
+                else:
+                    i += 1
         i = 0
         while i + ln <= len(tokens):
             window = tokens[i:i + ln]
@@ -92,7 +77,10 @@ def parse_order(text: str, menus: list[dict]) -> dict:
                 continue
             scored = sorted(((_sim(win, " ".join(d["toks"])), d) for d in defs if len(d["toks"]) == ln),
                             key=lambda x: x[0], reverse=True)
-            if scored and scored[0][0] >= 0.8 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.04):
+            # kata panjang (>= 8 huruf) boleh 2 salah ketik ("amerikno" -> americano)
+            best_ok = scored and (scored[0][0] >= 0.8 or (
+                len(win) >= 8 and _lev(win, " ".join(scored[0][1]["toks"])) <= 2))
+            if best_ok and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.04):
                 for k in range(i, i + ln):
                     used[k] = True
                 found.append({"m": scored[0][1]["m"], "start": i, "end": i + ln - 1})
