@@ -329,7 +329,8 @@ Integrasi lokal dengan backend: set `AI_SERVICE_URL=http://localhost:8000` dan `
 | *Side:* RAG (generation + embedding + vector DB) | ✅ | §6, `app/rag/` |
 | *Side:* intent ≥ 4 untuk routing | ✅ | 6 intent, `app/chat.py` |
 | *Side:* prompt terstruktur (template, few-shot) | ✅ | `app/llm/prompts.py` |
-| *Side:* riwayat Gen AI di DB | 🔄 | Tabel `ai_chat_logs` diusulkan ke backend ([kontrak §4](docs/API_CONTRACT.md)) |
+| *Side:* riwayat Gen AI di DB | 🔄 | Diserahkan ke tim Full-stack: SQL tabel `ai_chat_logs` ada di [kontrak §4](docs/API_CONTRACT.md) |
+| Panduan penggunaan untuk UMKM | ✅ | [docs/PANDUAN_PENGGUNA_ASISTEN.md](docs/PANDUAN_PENGGUNA_ASISTEN.md) |
 | *Side:* tolak pertanyaan di luar konteks + uji 10 | ✅ | §7.2 |
 | *Side:* tangani input invalid & kuota/timeout | ✅ | §6 Penanganan kegagalan |
 | *Side:* dokumentasi API yang bisa dicoba | ✅ | `/docs` (Swagger), `docs/openapi.json` |
