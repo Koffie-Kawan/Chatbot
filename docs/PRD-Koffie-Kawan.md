@@ -107,6 +107,17 @@ Prioritas: **W** = wajib, **T** = tambahan. Penanggung jawab mengikuti Project P
 | FR-20 | Riwayat Gen AI di database | Tabel `ai_chat_logs` terisi oleh backend setiap chat | T |
 | FR-21 | Layanan Gen AI diakses lewat Backend, bukan langsung dari FE | FE hanya memanggil `/api/v1/ai/...` | T |
 
+### 6.4 Penggunaan AI per peran
+
+UMKM berisi 3 orang. **Owner dan penanggung jawab memakai peran Pemilik (admin), karyawan memakai peran Kasir.** Tidak ada peran ketiga.
+
+| Peran | Dipakai AI untuk | Tidak dipakai AI untuk |
+|---|---|---|
+| **Kasir** (karyawan) | Ketik pesanan cepat menjadi draft lalu Konfirmasi; cek stok menipis dan sisa bahan; tanya menu, harga, resep | Omzet/penjualan (khusus Pemilik) |
+| **Pemilik/admin** | Semua milik Kasir, ditambah omzet, rata-rata per hari kerja, menu terlaris, per metode bayar, HPP/margin, porsi tersisa | Mengubah data (AI read-only) |
+
+Asisten harus tetap benar saat pengguna salah ketik (mis. `omzt`, `trlaris`, `kehadran`, `kopsu jawaaa`). Bukti: `reports/scenarios_admin_final.md`.
+
 ## 7. Kebutuhan non-fungsional
 
 | ID | Kebutuhan |
@@ -178,7 +189,7 @@ Hasil uji dan masalah dicatat di spreadsheet bersama dan issue tracker GitHub; m
 Checklist `.xlsx` belum ada kotak yang dicentang. Status di bawah dari bukti repo; sisi Full-stack dan Data Science **belum diverifikasi penuh** oleh penulis.
 
 **Gen AI (Main Quest)** — terpenuhi di AI-service: README masalah, model sesuai data DS, preprocessing, sumber data & library, fitur Gemini, perbandingan 3 model, REST API FastAPI.
-**Gen AI (Side Quest)** — terpenuhi: keseimbangan kelas, tuning/augmentasi, uji hold-out + F1, RAG, intent ≥ 4, prompt terstruktur, tolak di luar konteks (10/10), penanganan kuota/input, Swagger, kontrak API. **Belum**: integrasi WhatsApp/Telegram (sengaja tidak dikerjakan sesuai mentor), riwayat Gen AI di DB (butuh backend).
+**Gen AI (Side Quest)** — terpenuhi: keseimbangan kelas, tuning/augmentasi, uji hold-out + F1, RAG, intent ≥ 4, prompt terstruktur, tolak di luar konteks (10/10), penanganan kuota/input, Swagger, kontrak API. **Belum**: integrasi WhatsApp/Telegram (sengaja tidak dikerjakan sesuai mentor), riwayat Gen AI di DB (diserahkan ke Full-stack; SQL tabel `ai_chat_logs` ada di `docs/API_CONTRACT.md` §4), deploy online (menunggu akun HF tim).
 **Full-stack** — terlihat di repo: FE/BE terpisah, Vite, Go+Gin `/api/v1/...`, Postgres, alur menu/bahan/pesanan/bayar/stok log. **Belum terlihat**: endpoint laporan keuangan dan prediksi di router backend; `ai_chat_logs`; deploy publik FE/BE belum terverifikasi.
 **Data Science** — dummy data + knowledge sudah dipakai AI; notebook prediksi stok dan integrasi ke aplikasi **belum terverifikasi**.
 
@@ -193,6 +204,7 @@ Checklist `.xlsx` belum ada kotak yang dicentang. Status di bawah dari bukti rep
 | D5 | AI read-only; stok terpotong saat pembayaran | Hindari pesanan iseng dan race condition |
 | D6 | Angka (harga, omzet, HPP) tidak pernah dari LLM | Cegah halusinasi |
 | D7 | `pesan_menu` dipertahankan sebagai input cepat Kasir | Konfirmasi pengguna |
+| D8 | **Kehadiran karyawan tidak dibuat**; asisten menolak jujur ("belum dicatat di sistem") | Tidak ada di Project Plan, tidak ada sumber data, AI read-only, dan dengan 3 orang kehadiran bisa dilihat langsung |
 
 ## 14. Jadwal
 
@@ -224,4 +236,5 @@ Aplikasi web yang dapat diakses publik, kode sumber (3 repo), notebook analisis 
 1. Perlu persetujuan PIC atas D1 (chatbot untuk admin)? Tanyakan di sesi demo.
 2. Siapa pemilik endpoint `/api/v1/ai/chat` (BE menyusun context) vs tetap `/ai/inference` (FE menyusun)? Keputusan Full-stack.
 3. Di mana prediksi stok ditampilkan dan dari endpoint mana (Nabila ↔ Nibras/Clara)?
-4. URL deploy publik FE, BE, dan AI-service.
+4. URL deploy publik FE, BE, dan AI-service. AI-service: kode siap di repo `Koffie-Kawan/Chatbot`, `scripts/smoke_test.py` lulus 4/4 di lokal; deploy ke Hugging Face Spaces menunggu akun tim.
+5. Apakah backend mengizinkan dua akun peran Pemilik (owner + penanggung jawab)? Keputusan Full-stack.
