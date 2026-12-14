@@ -70,7 +70,7 @@ app/
   llm/prompts.py        template + few-shot
   guardrails.py         penolakan di luar konteks
 data/
-  raw/DATA_DUMMY_CAPSTONE_dengan resep.xlsx   data Excel dari tim Data Science
+  raw/DATA_DUMMY_CAPSTONE_FIX.xlsx   data Excel dari tim Data Science
   build_knowledge.py    xlsx → catalog.json + knowledge/*.md (HPP dihitung di sini)
   generate_synthetic.py generator data sintetis intent
   intents_synthetic.csv           240 kalimat SINTETIS berlabel
@@ -87,7 +87,7 @@ reports/                metrik model & hasil evaluasi (dihasilkan otomatis)
 
 | Data | Sumber | Pemakaian |
 |---|---|---|
-| `DATA_DUMMY_CAPSTONE_dengan resep.xlsx`: 26 menu, 21 bahan + harga beli, 112 baris resep, 50 transaksi Sep–Okt 2026 | Tim Data Science (Elsa), disusun dari menu hasil wawancara PIC. Data penjualan asli belum diberikan UMKM, jadi ini **data dummy** | Katalog menu default, resep & HPP, knowledge RAG, data contoh penjualan |
+| `DATA_DUMMY_CAPSTONE_FIX.xlsx`: 26 menu, 21 bahan + harga beli, 112 baris resep, 1000 transaksi Jan–Okt 2026 | Tim Data Science (Elsa), disusun dari menu hasil wawancara PIC. Data penjualan asli belum diberikan UMKM, jadi ini **data dummy** | Katalog menu default, resep & HPP, knowledge RAG, data contoh penjualan |
 | `intents_synthetic.csv`: 240 kalimat, 6 intent × 40 | **SINTETIS**: `data/generate_synthetic.py` (template + slot nama menu/bahan dari Excel, variasi slang, angka kata, nama pelanggan; seed 42) | Latih & uji classifier intent |
 | `intents_handwritten_test.csv`: 48 kalimat, 6 × 8 | Ditulis manual oleh tim AI dengan gaya berbeda dari template | Uji generalisasi |
 | Menu, stok, pesanan live | Database backend, dikirim per request | Jawaban real-time |
@@ -302,7 +302,7 @@ Integrasi lokal dengan backend: set `AI_SERVICE_URL=http://localhost:8000` dan `
 
 | Item | Sumber / lisensi |
 |---|---|
-| Data menu, bahan, resep, transaksi | `DATA_DUMMY_CAPSTONE_dengan resep.xlsx` dari tim Data Science A26-CS020 (berdasarkan wawancara UMKM Koffie Kawan, 21 Okt 2026) |
+| Data menu, bahan, resep, transaksi | `DATA_DUMMY_CAPSTONE_FIX.xlsx` dari tim Data Science A26-CS020 (berdasarkan wawancara UMKM Koffie Kawan, 21 Okt 2026) |
 | Data intent | Sintetis, dibuat tim AI (`data/generate_synthetic.py`) dan tulisan tangan tim |
 | Gemini API (`gemini-3.5-flash-lite`, cadangan `gemini-flash-lite-latest`, `gemini-embedding-001`) | Google AI Studio, tier gratis |
 | FastAPI, Uvicorn, Pydantic | MIT / BSD |

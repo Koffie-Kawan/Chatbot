@@ -112,7 +112,7 @@ def sales_facts(question: str, context: dict, today: date) -> tuple[str, dict]:
         orders = context.get("orders")
         if orders is None:
             orders = _orders_from_catalog()
-            label_sumber = " (data contoh dari Excel UMKM, Sep-Okt 2026)"
+            label_sumber = " (data contoh dari Excel UMKM, Jan-Okt 2026)"
             # data contoh berada di masa lalu: geser "hari ini" ke tanggal transaksi terakhir
             last = max(_parse_dt(o["createdAt"]) for o in orders)
             today = min(today, last)

@@ -163,7 +163,7 @@ Tim Full-stack hanya butuh kontrak (key-value, format JSON, request/response); i
 
 | Data | Sumber | Catatan |
 |---|---|---|
-| `DATA_DUMMY_CAPSTONE_dengan resep.xlsx` (26 menu, 21 bahan, 112 baris resep, 50 transaksi Sep–Okt 2026) | Tim Data Science, dari menu hasil wawancara | **Data dummy**; data asli belum diberikan UMKM |
+| `DATA_DUMMY_CAPSTONE_FIX.xlsx` (26 menu, 21 bahan, 112 baris resep, 1000 transaksi Jan–Okt 2026) | Tim Data Science, dari menu hasil wawancara | **Data dummy**; data asli belum diberikan UMKM |
 | Data intent sintetis (240 kalimat) + uji tulisan tangan (48 kalimat) | Tim AI | Sintetis, dengan keterbatasan gaya bahasa |
 | Menu/stok/pesanan live | Database backend | Dikirim per request sebagai context |
 

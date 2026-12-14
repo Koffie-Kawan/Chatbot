@@ -1,4 +1,4 @@
-"""Bangun katalog & knowledge base dari data Excel UMKM (DATA_DUMMY_CAPSTONE_dengan resep.xlsx).
+"""Bangun katalog & knowledge base dari data Excel UMKM (DATA_DUMMY_CAPSTONE_FIX.xlsx).
 
 Output:
   data/catalog.json      -> dipakai runtime (menu default, resep, bahan, HPP per menu)
@@ -19,7 +19,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
-XLSX = ROOT / "data" / "raw" / "DATA_DUMMY_CAPSTONE_dengan resep.xlsx"
+XLSX = ROOT / "data" / "raw" / "DATA_DUMMY_CAPSTONE_FIX.xlsx"
 CATALOG = ROOT / "data" / "catalog.json"
 KNOWLEDGE = ROOT / "knowledge"
 

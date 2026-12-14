@@ -14,7 +14,7 @@ from app.schemas import ChatPayload
 
 SCENARIOS = json.loads((Path(__file__).parent / "scenarios_admin.json").read_text(encoding="utf-8"))
 CTX = {
-    "now": "2026-10-30T10:00:00+07:00",  # Jumat, dalam periode data dummy Sep-Okt 2026
+    "now": "2026-10-30T10:00:00+07:00",  # Jumat, dalam periode data dummy Jan-Okt 2026
     "stock": [{"nama": "Susu UHT", "stok": 4, "min": 5, "satuan": "Kotak"},
               {"nama": "Biji Kopi", "stok": 900, "min": 500, "satuan": "gram"}],
 }
