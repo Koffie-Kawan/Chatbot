@@ -25,7 +25,13 @@ STOP = {
     "punya", "gula", "less", "sugar", "normal", "biasa", "ya", "tq", "makasih", "terima", "kasih",
 }
 UNIT_WORDS = {"gelas", "cup", "porsi", "buah", "pcs", "biji"}
-_CUSTOMER = re.compile(r"\batas nama\s+([a-z][a-z ]{0,30}?)(?=\s+(?:lt|lantai|meja|ruang|jam|di)\b|$)")
+# Nama diambil dari teks MENTAH (sebelum tanda baca dibuang): koma/titik adalah batas nama yang paling jelas.
+_NAME_MARKER = re.compile(r"\b(?:a\s*/\s*n\b|an\.|an\b|atas nama\b)\s*")
+_NAME_END = re.compile(r"[,.;:!?\n]")
+# Kata yang menandai nama sudah selesai walaupun tidak ada tanda baca ("atas nama dafi order kopsu 5").
+_NAME_STOP = {"lt", "lantai", "meja", "ruang", "jam", "di", "order", "pesan", "pesanan", "mau", "minta",
+              "beli", "dan", "sama", "plus", "terus", "lalu"}
+_MAX_NAME_WORDS = 4
 
 
 def _sim(a: str, b: str) -> float:
@@ -36,18 +42,36 @@ def _is_num(t: str) -> bool:
     return t.isdigit() or t in NUM_WORDS
 
 
-def extract_customer(norm_text: str) -> tuple[str, str]:
-    """Kembalikan (nama_pelanggan, teks_tanpa_bagian_nama)."""
-    m = _CUSTOMER.search(norm_text)
+def extract_customer(text: str, menu_words: set[str] = frozenset()) -> tuple[str, str]:
+    """Kembalikan (nama_pelanggan, teks_ternormalisasi_tanpa_bagian_nama).
+
+    Nama berhenti di tanda baca, angka, kata penanda (order/lt/meja/...), atau kata menu,
+    sehingga nama di awal/tengah kalimat tidak ikut terbaca sebagai menu.
+    """
+    raw = str(text or "").lower()
+    m = _NAME_MARKER.search(raw)
     if not m:
-        return "", norm_text
-    name = m.group(1).strip().title()
-    return name, (norm_text[: m.start()] + " " + norm_text[m.end():]).strip()
+        return "", normalize(raw)
+    rest = raw[m.end():]
+    end = _NAME_END.search(rest)
+    segment, tail = (rest[: end.start()], rest[end.end():]) if end else (rest, "")
+    words = segment.split()
+    name_words = []
+    for w in words:
+        nw = normalize(w)
+        if (not nw or nw in _NAME_STOP or _is_num(nw) or any(t in menu_words for t in nw.split())
+                or len(name_words) == _MAX_NAME_WORDS):
+            break
+        name_words.append(w)
+    leftover = " ".join(words[len(name_words):])
+    body = normalize(f"{raw[: m.start()]} {leftover} {tail}")
+    return " ".join(name_words).title(), body
 
 
 def parse_order(text: str, menus: list[dict]) -> dict:
     active = [m for m in menus if m.get("aktif", True)]
-    customer, body = extract_customer(normalize(collapse_repeats(text)))
+    menu_words = {t for m in active for t in normalize(m["nama"]).split(" ")}
+    customer, body = extract_customer(collapse_repeats(text), menu_words)
     tokens = [t for t in body.split(" ") if t]
     defs = sorted(({"m": m, "toks": normalize(m["nama"]).split(" ")} for m in active),
                   key=lambda d: len(d["toks"]), reverse=True)
