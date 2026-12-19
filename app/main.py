@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import hmac
 import logging
+import sys
 import time
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -92,6 +94,17 @@ def inference(req: InferenceRequest) -> InferenceResponse:
             menus = [m.model_dump() for m in p.menus] if p.menus else default_menus()
             draft, fb, err = extract_order(p.text, menus, use_llm=get_settings().llm_enabled)
             result = {**draft, "fallback_used": fb, "llm_error": err}
+        elif req.task == "stock_prediction":
+            analytics_parent = str(Path(__file__).resolve().parents[2])
+            if analytics_parent not in sys.path:
+                sys.path.insert(0, analytics_parent)
+            from analytics.stock_predictor import compute_stock_prediction
+
+            result = compute_stock_prediction(
+                transactions=req.payload.get("transactions"),
+                recipes=req.payload.get("recipes"),
+                ingredients=req.payload.get("ingredients"),
+            )
         else:
             p = ClassifyPayload(**req.payload)
             result = classify(p.text)

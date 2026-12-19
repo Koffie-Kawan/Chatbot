@@ -73,7 +73,7 @@ class ClassifyPayload(BaseModel):
 
 
 class InferenceRequest(BaseModel):
-    task: Literal["chat", "extract_order", "classify_intent"]
+    task: Literal["chat", "extract_order", "classify_intent", "stock_prediction"]
     payload: dict[str, Any]
 
     model_config = {"json_schema_extra": {"examples": [
